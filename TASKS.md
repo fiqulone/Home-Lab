@@ -288,4 +288,6 @@ Lingkup lokal: [profil terkelola](backend/internal/modules/database/README.md), 
 
 | 2026-12-27 | 10.04 | Parsial | Push awal `ba6d26a` terverifikasi di GitHub. Persiapan direktori instalasi dengan binary terverifikasi dan konfigurasi systemd. | Aktivasi layanan belum otomatis. |
 
+| 2026-12-27 | 10.04 | `install.sh` eksperimental | Pemeriksaan paket dan instalasi awal panel serta worker system. | Uji aktivasi systemd di VM, proxy TLS dan rollback otomatis masih tertunda. |
+
 Tambahkan baris setelah setiap unit pekerjaan. Jangan mengubah status release sebelum bukti tersedia.

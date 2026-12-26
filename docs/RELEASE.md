@@ -39,7 +39,16 @@ Berhenti bila verifikasi gagal. Hanya tiga binary per arsitektur yang tercakup. 
 
 ## Instalasi awal
 
-Untuk menyiapkan berkas di direktori baru, jalankan sebagai non-root dari checkout tepercaya: `python3 scripts/prepare_install.py "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256" "$IMAGE"`. Gunakan induk privat dengan satu penulis. Tinjau tiga binary dan lima konfigurasi systemd/sysusers. Tanda tangan manifest hanya mencakup binary. Konfigurasi berasal dari checkout dan perlu ditinjau terpisah. Jangan menyalin seluruh pohon ke `/`. Akun, kredensial, Nginx dan aktivasi layanan tetap mengikuti langkah manual berikut.
+`install.sh` eksperimental untuk VM baru Debian 13 atau Ubuntu 24.04 dengan systemd aktif. Buat snapshot VM dahulu. Gunakan checkout yang ditinjau dan paket, hash serta kunci publik yang berada di bawah kendali administrator, tanpa akses tulis pengguna lain. Python 3.11+, OpenSSL 3 dan utilitas sistem harus sudah terpasang.
+
+```sh
+./install.sh --check "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256"
+sudo ./install.sh --install "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256"
+```
+
+`--check` hanya memverifikasi paket dan menyiapkan pohon sementara. `--install` menjalankan langkah dasar 1–2, membuat kunci TOTP terenkripsi, memulai panel dan worker system lalu mengaktifkan keduanya saat boot setelah uji health. Lanjutkan langkah 3–4 secara manual. Jika gagal setelah penyalinan, instalasi bisa parsial; pulihkan snapshot VM. Pengujian layanan penuh masih tertunda.
+
+Untuk menyiapkan berkas di direktori baru, jalankan sebagai non-root dari checkout tepercaya: `python3 scripts/prepare_install.py "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256" "$IMAGE"`. Gunakan induk privat dengan satu penulis. Tinjau tiga binary dan enam konfigurasi systemd. Tanda tangan manifest hanya mencakup binary. Konfigurasi berasal dari checkout dan perlu ditinjau terpisah. Jangan menyalin seluruh pohon ke `/`. Untuk instalasi manual ikuti langkah berikut.
 
 1. Siapkan VM kosong dengan systemd, sinkronisasi waktu, penyimpanan privat, DNS lokal dan sertifikat tepercaya. Pilih `linux-amd64` untuk `x86_64` atau `linux-arm64` untuk `aarch64`. Hentikan jika arsitektur tidak cocok.
 2. Setelah verifikasi, pasang hanya `homelabs`, `homelabs-worker` dan `homelabs-recovery` dari direktori arsitektur tersebut ke `/usr/local/bin` milik root dengan mode 0755. Ikuti [akun, direktori, izin, worker dan MFA](../deploy/systemd/README.md) dengan melewati langkah penyalinan binary lokal. Aktifkan layanan sesuai kebutuhan. Panel harus berjalan sebagai `homelabs` tanpa akses grup Docker.

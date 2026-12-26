@@ -32,6 +32,8 @@ class ReleaseTest(unittest.TestCase):
             subprocess.run(["openssl", "pkeyutl", "-sign", "-inkey", secret, "-rawin", "-in", manifest,
                             "-out", signature], check=True)
             verify(root, public, expected)
+            installer = Path(__file__).resolve().parents[1] / "install.sh"
+            subprocess.run([installer, "--check", root, public, expected], check=True)
             image = root / "image"
             prepare_install(root, public, expected, image)
             self.assertEqual((image / "usr/local/bin/homelabs").stat().st_mode & 0o777, 0o755)
@@ -46,6 +48,8 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(root, public, "0" * 64)
             binary.write_bytes(b"changed")
+            rejected = subprocess.run([installer, "--check", root, public, expected], capture_output=True)
+            self.assertNotEqual(rejected.returncode, 0)
             with self.assertRaises(ValueError):
                 prepare_install(root, public, expected, root / "bad-image")
             self.assertFalse((root / "bad-image").exists())
