@@ -294,4 +294,6 @@ Lingkup lokal: [profil terkelola](backend/internal/modules/database/README.md), 
 
 | 2026-12-27 | 10.04 | [Uji installer Debian 13 AMD64](docs/evidence/installer/README.md) | Dua VM lulus. Perbaikan deteksi kandidat APT dan akses ACL kredensial systemd. Restart panel, penolakan instalasi ulang, HTTPS privat, Docker CE, Trivy dan UFW nyata. | Target aturan dari fixture. Uji host tujuan dan rilis resmi tertunda. |
 
+| 2026-12-27 | 10.04 | [Boot kedua dan akses LAN](docs/evidence/installer/README.md#boot-kedua-dan-akses-lan) | Dua VM Debian 13 AMD64 lulus boot ulang. UFW mengizinkan klien dari subnet yang disetujui dan menutup akses setelah aturan dicabut. Aturan manual bertahan. | Layanan HTTP dan target aturan dari fixture. |
+
 Tambahkan baris setelah setiap unit pekerjaan. Jangan mengubah status release sebelum bukti tersedia.

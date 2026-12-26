@@ -1,0 +1,22 @@
+[    3.122470] bash[346]: Home Labs · Linux amd64
+[    3.242891] bash[383]: Signature Verified Successfully
+[    5.714188] bash[346]: Paket terverifikasi. Tiga binary dan konfigurasi dasar siap.
+[    6.542902] bash[437]: curl: (7) Failed to connect to localhost port 80 after 0 ms: Could not connect to server
+[    7.545163] bash[437]: {"data":{"status":"ok"}}
+[    7.999613] bash[346]: Backend lokal aktif. Login membutuhkan proxy HTTPS tepercaya. Lihat deploy/reverse-proxy/README.md.
+[    8.018713] bash[467]: active
+[    8.028680] bash[468]: enabled
+[    8.037035] bash[469]: active
+[    8.047064] bash[470]: enabled
+[    8.054829] bash[472]: Home Labs · Linux amd64
+[    8.057829] bash[472]: Instalasi dihentikan, sudah ada: /etc/credstore.encrypted/homelabs-totp
+[    8.061505] bash[479]: /etc/credstore.encrypted/homelabs-totp: OK
+[    8.775289] bash[492]: {"data":{"status":"ok"}}
+[    8.780206] bash[326]: INSTALL_TEST_PASSED
+[    4.485529] bash[357]: /etc/credstore.encrypted/homelabs-totp: OK
+[    4.496867] bash[358]: enabled
+[    4.504612] bash[359]: active
+[    4.513217] bash[360]: enabled
+[    4.523086] bash[361]: active
+[    4.552206] bash[363]: {"data":{"status":"ok"}}
+[    4.557305] bash[343]: REBOOT_TEST_PASSED

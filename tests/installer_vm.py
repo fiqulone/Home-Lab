@@ -29,7 +29,8 @@ def populate(root, package, public):
     shutil.copytree(Path("/lib/modules") / KERNEL, root / "usr/lib/modules" / KERNEL, symlinks=True)
     units = root / "etc/systemd/system"
     (units / "installtest.service").write_text(
-        "[Unit]\nAfter=network.target\n[Service]\nType=oneshot\nTimeoutStartSec=900\n"
+        "[Unit]\nAfter=network.target homelabs.service homelabs-https.service homelabs-firewall.timer ufw.service\n"
+        "[Service]\nType=oneshot\nTimeoutStartSec=900\n"
         "StandardOutput=journal+console\nStandardError=journal+console\n"
         "ExecStart=/bin/bash /opt/installer-test/installer_guest.sh\n")
     (units / "multi-user.target.wants/installtest.service").symlink_to("../installtest.service")
@@ -60,6 +61,13 @@ def boot(work, full, initrd):
     result.check_returncode()
     if b"INSTALL_TEST_PASSED" not in result.stdout or b"INSTALL_TEST_FAILED" in result.stdout:
         raise SystemExit("Installer VM gagal")
+    args[args.index("-append") + 1] += " homelabs.recheck=1"
+    result = subprocess.run(args, env=env, cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, timeout=180)
+    print(result.stdout.decode(errors="replace"))
+    result.check_returncode()
+    if b"REBOOT_TEST_PASSED" not in result.stdout or b"INSTALL_TEST_FAILED" in result.stdout:
+        raise SystemExit("Boot ulang VM gagal")
 
 
 if __name__ == "__main__":

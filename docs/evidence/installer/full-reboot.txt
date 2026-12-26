@@ -1,0 +1,43 @@
+[    4.402267] bash[519]: Home Labs · Linux amd64
+[    4.583601] bash[567]: Signature Verified Successfully
+[    6.136037] bash[519]: Paket terverifikasi. Tiga binary dan konfigurasi dasar siap.
+[   32.147676] bash[628]: Setting up trivy (0.77.0) ...
+[   33.712721] bash[628]: Setting up nginx (1.26.3-3+deb13u10) ...
+[   34.138282] bash[628]: Setting up docker-ce (5:29.10.2-1~debian.13~trixie) ...
+[   38.786271] bash[1282]: curl: (7) Failed to connect to localhost port 80 after 0 ms: Could not connect to server
+[   39.790170] bash[1282]: {"data":{"status":"ok"}}
+[   40.760100] bash[519]: Panel privat: https://homelabs.home.arpa:8443/access
+[   40.790633] bash[1406]: active
+[   40.798715] bash[1407]: enabled
+[   40.806801] bash[1409]: active
+[   40.816284] bash[1410]: enabled
+[   40.823771] bash[1412]: Home Labs · Linux amd64
+[   40.827520] bash[1412]: Instalasi dihentikan, sudah ada: /etc/credstore.encrypted/homelabs-totp
+[   40.832681] bash[1419]: /etc/credstore.encrypted/homelabs-totp: OK
+[   40.985639] bash[1439]: {"data":{"status":"ok"}}
+[   40.995795] bash[1443]: active
+[   41.003127] bash[1444]: active
+[   41.012159] bash[1445]: active
+[   41.018663] bash[1446]: active
+[   41.028135] bash[1447]: active
+[   41.106749] bash[1474]: curl: (7) Failed to connect to 192.168.10.2 port 19090 after 0 ms: Could not connect to server
+[   42.119319] bash[1473]: 192.168.10.2 - - [26/Dec/2026 22:35:35] "GET / HTTP/1.1" 200 -
+[   44.151590] bash[326]: LAN before allow: blocked
+[   44.634483] bash[1480]: Status: active
+[   44.636532] bash[1480]: 192.168.10.2 19091/tcp     ALLOW       192.168.10.0/24            # manual
+[   44.636813] bash[1480]: 192.168.10.2 19090/tcp     ALLOW       192.168.10.0/24            # homelabs:demo
+[   44.658016] bash[1473]: 192.168.10.3 - - [26/Dec/2026 22:35:37] "GET / HTTP/1.1" 200 -
+[   46.676500] bash[326]: LAN approved subnet: allowed; other subnet: blocked
+[   47.243625] bash[1583]: Status: active
+[   47.247720] bash[1583]: 192.168.10.2 19091/tcp     ALLOW       192.168.10.0/24            # manual
+[   49.433934] bash[1473]: 192.168.10.2 - - [26/Dec/2026 22:35:42] "GET / HTTP/1.1" 200 -
+[   49.436305] bash[326]: LAN after removal: blocked; local listener verified
+[   49.438142] bash[326]: INSTALL_TEST_PASSED
+[    3.662451] bash[435]: /etc/credstore.encrypted/homelabs-totp: OK
+[    3.677161] bash[437]: enabled
+[    3.685855] bash[439]: active
+[    3.696050] bash[440]: enabled
+[    3.709557] bash[441]: active
+[    3.736452] bash[447]: {"data":{"status":"ok"}}
+[    3.960536] bash[485]: active
+[    3.961590] bash[417]: REBOOT_TEST_PASSED

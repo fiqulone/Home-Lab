@@ -59,7 +59,7 @@ python3 tests/installer_vm.py "$BASE" "$STAGE" "$PUBLIC" "$INITRD"
 python3 tests/installer_vm.py "$BASE" "$STAGE" "$PUBLIC" "$INITRD" --full
 ```
 
-Gunakan direktori baru untuk `BASE`. Uji pertama tanpa jaringan. Uji `--full` memberikan akses keluar NAT QEMU, tanpa penerusan port. Hanya gunakan paket tepercaya. Guest membuat sertifikat sementara dan mengaktifkan UFW, memeriksa instalasi ulang, restart, akses HTTPS, aturan uji dan pemeliharaan aturan manual. Target firewall untuk penambahan aturan disediakan oleh fixture. Jangan menjalankan `installer_guest.sh` di host.
+Gunakan direktori baru untuk `BASE`. Uji pertama tanpa jaringan. Uji `--full` memberikan akses keluar NAT QEMU, tanpa penerusan port. Hanya gunakan paket tepercaya. Guest membuat sertifikat sementara dan mengaktifkan UFW, memeriksa instalasi ulang, restart, akses HTTPS, aturan uji dan pemeliharaan aturan manual. Target firewall untuk penambahan aturan disediakan oleh fixture. Dua klien dengan network namespace terpisah menguji koneksi sebelum dan sesudah perubahan izin. Kedua mode melakukan boot kedua dengan disk yang sama dan memeriksa layanan serta hash credential tanpa menjalankan installer ulang. Pastikan `INSTALL_TEST_PASSED` dan `REBOOT_TEST_PASSED` tercetak. Jangan menjalankan `installer_guest.sh` di host.
 
 Untuk menguji SQLite melalui socket worker di QEMU, tetapkan `WORK` ke direktori sementara absolut berisi `homelabs-worker` dan `homelabs-recovery` AMD64 dari kandidat yang sama:
 
