@@ -1,0 +1,457 @@
+[
+  {
+    "id": "layar-rumah",
+    "name": "Layar Rumah",
+    "category": "Media",
+    "sources": [],
+    "status": "unresolved"
+  },
+  {
+    "id": "qucloud",
+    "name": "Qucloud",
+    "category": "Media",
+    "sources": [],
+    "status": "unresolved"
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "category": "Berkas",
+    "sources": [
+      {
+        "url": "https://github.com/nextcloud/server",
+        "license": "AGPL-3.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/nextcloud/tags/32.0.15-apache",
+    "image": "docker.io/library/nextcloud",
+    "version": "32.0.15-apache",
+    "digest": "sha256:cdb59160fc9a7f78d08decb16df8c59515ffbaa9e3f502a6d5a14b3f4c1b9291",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "category": "Berkas",
+    "sources": [
+      {
+        "url": "https://github.com/syncthing/syncthing",
+        "license": "MPL-2.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/syncthing/syncthing/tags/2.2.0",
+    "image": "docker.io/syncthing/syncthing",
+    "version": "2.2.0",
+    "digest": "sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "paperless-ngx",
+    "name": "Paperless-ngx",
+    "category": "Berkas",
+    "sources": [
+      {
+        "url": "https://github.com/paperless-ngx/paperless-ngx",
+        "license": "GPL-3.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/paperlessngx/paperless-ngx/tags/3.6.3",
+    "image": "docker.io/paperlessngx/paperless-ngx",
+    "version": "3.6.3",
+    "digest": "sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "filebrowser-quantum",
+    "name": "FileBrowser Quantum",
+    "category": "Berkas",
+    "sources": [
+      {
+        "url": "https://github.com/gtsteffaniak/filebrowser",
+        "license": "Apache-2.0"
+      }
+    ],
+    "status": "unresolved"
+  },
+  {
+    "id": "cloudflare-tunnel",
+    "name": "Cloudflare Tunnel",
+    "category": "Jaringan",
+    "sources": [
+      {
+        "url": "https://github.com/cloudflare/cloudflared",
+        "license": "Apache-2.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/cloudflare/cloudflared/tags/2026.12.2",
+    "image": "docker.io/cloudflare/cloudflared",
+    "version": "2026.12.2",
+    "digest": "sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "adguard-home",
+    "name": "AdGuard Home",
+    "category": "Jaringan",
+    "sources": [
+      {
+        "url": "https://github.com/AdguardTeam/AdGuardHome",
+        "license": "GPL-3.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/adguard/adguardhome/tags/v1.0.3",
+    "image": "docker.io/adguard/adguardhome",
+    "version": "v1.0.3",
+    "digest": "sha256:3b4649c9b1488ba0f4aca57c9a054bf70af1d712d34accd061c7d6fb7e450eb5",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "uptime-kuma",
+    "name": "Uptime Kuma",
+    "category": "Jaringan",
+    "sources": [
+      {
+        "url": "https://github.com/louislam/uptime-kuma",
+        "license": "MIT"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/louislam/uptime-kuma/tags/2.5.13",
+    "image": "docker.io/louislam/uptime-kuma",
+    "version": "2.5.13",
+    "digest": "sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "tailscale",
+    "name": "Tailscale",
+    "category": "Jaringan",
+    "sources": [
+      {
+        "url": "https://github.com/tailscale/tailscale",
+        "license": "BSD-3-Clause"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/tailscale/tailscale/tags/v1.106.6",
+    "image": "docker.io/tailscale/tailscale",
+    "version": "v1.106.6",
+    "digest": "sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "network-server",
+    "name": "Network Server",
+    "category": "Jaringan",
+    "sources": [],
+    "status": "unresolved"
+  },
+  {
+    "id": "vpn-manager",
+    "name": "VPN Manager",
+    "category": "Jaringan",
+    "sources": [],
+    "status": "unresolved"
+  },
+  {
+    "id": "nginx-proxy-manager",
+    "name": "Nginx Proxy Manager",
+    "category": "Jaringan",
+    "sources": [
+      {
+        "url": "https://github.com/NginxProxyManager/nginx-proxy-manager",
+        "license": "MIT"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/jc21/nginx-proxy-manager/tags/2.17.1",
+    "image": "docker.io/jc21/nginx-proxy-manager",
+    "version": "2.17.1",
+    "digest": "sha256:d2af7b6fd844a03d20a4db93d0ec78391d66a87d71682ea84865bbb2493ad7de",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "pi-hole",
+    "name": "Pi-hole",
+    "category": "Jaringan",
+    "sources": [
+      {
+        "url": "https://github.com/pi-hole/pi-hole",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/pihole/pihole/tags/2026.12.0",
+    "image": "docker.io/pihole/pihole",
+    "version": "2026.12.0",
+    "digest": "sha256:dfc42061ef48df869b8ac128ff7a5d4af021d113419ac1458995f100f870d026",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "aria2-ariang",
+    "name": "Aria2 + AriaNg",
+    "category": "Unduhan",
+    "sources": [
+      {
+        "url": "https://github.com/aria2/aria2",
+        "license": "GPL-2.0"
+      },
+      {
+        "url": "https://github.com/mayswind/AriaNg",
+        "license": "MIT"
+      }
+    ],
+    "status": "unresolved"
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "category": "Unduhan",
+    "sources": [
+      {
+        "url": "https://github.com/qbittorrent/qBittorrent",
+        "license": null
+      }
+    ],
+    "status": "unresolved"
+  },
+  {
+    "id": "jdownloader-2",
+    "name": "JDownloader 2",
+    "category": "Unduhan",
+    "sources": [],
+    "status": "unresolved"
+  },
+  {
+    "id": "mariadb",
+    "name": "MariaDB",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/MariaDB/server",
+        "license": "GPL-2.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/mariadb/tags/12.3.4",
+    "image": "docker.io/library/mariadb",
+    "version": "12.3.4",
+    "digest": "sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/mysql/mysql-server",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/mysql/tags/26.10.0.1",
+    "image": "docker.io/library/mysql",
+    "version": "26.10.0.1",
+    "digest": "sha256:fc2e8fbc84d4faa389a761fa6033df1b4a40b21b4dc50b69eb5c2a8b0ac8adc3",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/postgres/postgres",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/postgres/tags/19.0",
+    "image": "docker.io/library/postgres",
+    "version": "19.0",
+    "digest": "sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/redis/redis",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/redis/tags/8.12.2",
+    "image": "docker.io/library/redis",
+    "version": "8.12.2",
+    "digest": "sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/mongodb/mongo",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/mongo/tags/9.0.9-resolute",
+    "image": "docker.io/library/mongo",
+    "version": "9.0.9-resolute",
+    "digest": "sha256:7b9242c378cf0c09f74b7c99bc42bf516ed129fdb6837fe83650bd21c8596539",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "adminer",
+    "name": "Adminer",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/vrana/adminer",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/adminer/tags/6.3.2",
+    "image": "docker.io/library/adminer",
+    "version": "6.3.2",
+    "digest": "sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "phpmyadmin",
+    "name": "phpMyAdmin",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/phpmyadmin/phpmyadmin",
+        "license": "GPL-2.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/library/phpmyadmin/tags/5.2.3-apache",
+    "image": "docker.io/library/phpmyadmin",
+    "version": "5.2.3-apache",
+    "digest": "sha256:f56eda31dc741a8e2e785ca74afc825e368f1f6dc4ee2f85e70e69c47de5f0c1",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "pgadmin-4",
+    "name": "pgAdmin 4",
+    "category": "Database",
+    "sources": [
+      {
+        "url": "https://github.com/pgadmin-org/pgadmin4",
+        "license": null
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags/9.20.0",
+    "image": "docker.io/dpage/pgadmin4",
+    "version": "9.20.0",
+    "digest": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "home-assistant",
+    "name": "Home Assistant",
+    "category": "Rumah",
+    "sources": [
+      {
+        "url": "https://github.com/home-assistant/core",
+        "license": "Apache-2.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/homeassistant/home-assistant/tags/2026.12.1",
+    "image": "docker.io/homeassistant/home-assistant",
+    "version": "2026.12.1",
+    "digest": "sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  {
+    "id": "vaultwarden",
+    "name": "Vaultwarden",
+    "category": "Keamanan",
+    "sources": [
+      {
+        "url": "https://github.com/dani-garcia/vaultwarden",
+        "license": "AGPL-3.0"
+      }
+    ],
+    "status": "observed",
+    "registry": "https://hub.docker.com/v2/repositories/vaultwarden/server/tags/1.38.0",
+    "image": "docker.io/vaultwarden/server",
+    "version": "1.38.0",
+    "digest": "sha256:56a42f2a8c00a9cdc4ba9e4bcbbe752799d2fa602544b380aa487ca1013ff950",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  }
+]

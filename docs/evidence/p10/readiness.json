@@ -1,0 +1,18 @@
+{
+  "architecture": "x86_64",
+  "checks": {
+    "homelabs.service": false,
+    "homelabs-worker@system.service": false,
+    "homelabs-worker@database.service": false,
+    "homelabs-worker@backup.service": false,
+    "docker.service": false,
+    "nginx.service": false,
+    "archive_mount": false,
+    "media_marker": false,
+    "encrypted_archive_credential": false,
+    "tls_private_file": false,
+    "publisher_file": false,
+    "tls_expiry_over_24h": false
+  },
+  "production_verified": false
+}

@@ -1,0 +1,37 @@
+<section data-page="database" hidden aria-label="Database Manager">
+  <div class="db-shell" id="db-shell" data-db-design="1">
+    <div class="db-choice-bar db-chosen-bar"><span class="db-demo-badge"><i></i> Demo data</span></div>
+    <div id="db-workspace" class="db-workspace"></div>
+    <div id="db-feedback" class="db-feedback" role="status" hidden></div>
+  </div>
+  <dialog id="db-add-dialog" class="db-add-dialog" aria-labelledby="db-add-title">
+    <form id="db-add-form" class="db-add-form">
+      <header><h2 id="db-add-title">Add connection</h2><button type="button" class="db-icon-btn" data-db-add-close aria-label="Close">×</button></header>
+      <div class="db-add-types" id="db-add-types" role="group" aria-label="Database type"></div>
+      <label>Name<input id="db-add-name" placeholder="My database" required autocomplete="off"></label>
+      <div id="db-add-host-fields" class="db-form-grid">
+        <label>Host<input id="db-add-host" value="homelabs.local" autocomplete="off"></label>
+        <label>Port<input id="db-add-port" type="number" min="1" max="65535" value="3306"></label>
+      </div>
+      <label id="db-add-file-label" hidden>SQLite file<input id="db-add-file" placeholder="/Panel/HOME/aplikasi/App/data/app.db" autocomplete="off"></label>
+      <p class="db-add-note">Simulated connection only. No credentials or actual server access.</p>
+      <div id="db-add-error" class="db-form-error" role="alert"></div>
+      <footer><button type="button" class="db-secondary" data-db-add-close>Cancel</button><button class="db-primary" type="submit">Add connection</button></footer>
+    </form>
+  </dialog>
+  <dialog id="db-create-dialog" class="db-add-dialog db-create-dialog" aria-labelledby="db-create-title">
+<form id="db-create-form" class="db-add-form">
+<header><h2 id="db-create-title">Create database</h2><button type="button" class="db-icon-btn" data-db-create-close aria-label="Close">×</button></header>
+<div class="db-create-targets" id="db-create-targets" aria-label="Choose database engine"></div>
+<div id="db-create-location" class="db-create-location"></div>
+<label id="db-create-name-label">Database name<input id="db-create-name" placeholder="my_app" autocomplete="off" maxlength="48"></label>
+<div id="db-create-auth" class="db-create-auth">
+<label>Username<span class="db-input-action"><input id="db-create-user" autocomplete="off" maxlength="32" placeholder="my_app_user"><button type="button" class="db-mini-btn" data-db-create-generate="user" title="Generate username" aria-label="Generate username"></button></span></label>
+<label>Password<span class="db-input-action"><input id="db-create-password" type="password" autocomplete="new-password" spellcheck="false"><button type="button" class="db-mini-btn" data-db-create-reveal aria-label="Show password" title="Show password"></button><button type="button" class="db-mini-btn" data-db-create-generate="password" aria-label="Regenerate password" title="Regenerate password"></button></span></label>
+<div class="db-create-scope" id="db-create-scope"></div>
+</div>
+<p id="db-create-note" class="db-add-note"></p>
+<div id="db-create-error" class="db-form-error" role="alert"></div>
+<footer><button type="button" class="db-secondary" data-db-create-close>Cancel</button><button class="db-primary" id="db-create-submit" type="submit">Create database</button></footer>
+</form></dialog>
+</section>

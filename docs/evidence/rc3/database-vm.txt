@@ -1,0 +1,43 @@
+database insmod: can't insert '/modules/005.ko': No such device
+database NAME   TYPE UUID                                 FSTYPE      SIZE
+database sda    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+database sdb    disk                                              68157440
+database `-sdb1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+database vda    disk 719cc81f-be4e-4704-ae48-10a383e44ec2 ext4   402653184
+database time=2026-12-26T21:19:53Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+database time=2026-12-26T21:19:53Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+database time=2026-12-26T21:19:53Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+database time=2026-12-26T21:19:53Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+database time=2026-12-26T21:19:53Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+database time=2026-12-26T21:19:53Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+database {"At":"2026-12-26T21:19:53.188701891Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:0"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:17"}}}
+database 1+0 records in
+database 1+0 records out
+database database_vm_test.go:47: SQLite source=2 restored=1 duplicate restore denied create
+database --- PASS: TestDatabaseVM (0.01s)
+database database_vm_test.go:47: SQLite source=2 restored=1 duplicate restore denied restart
+database --- PASS: TestDatabaseVM (0.00s)
+database ls: can't open '/var/lib/homelabs-vaults': Permission denied
+database Panel access to worker data and key denied
+database PASS
+files insmod: can't insert '/modules/005.ko': No such device
+files NAME   TYPE UUID                                 FSTYPE      SIZE
+files sda    disk                                              68157440
+files `-sda1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+files sdb    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+files vda    disk 719cc81f-be4e-4704-ae48-10a383e44ec2 ext4   402653184
+files time=2026-12-26T21:20:00Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T21:20:00Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T21:20:00Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+files time=2026-12-26T21:20:00Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T21:20:00Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T21:20:00Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+files {"At":"2026-12-26T21:20:00.178290643Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:16"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:1"}}}
+files NAME   UUID                                 FSTYPE
+files sda
+files `-sda1
+files sdb    11111111-2222-4333-8444-555555555555 ext4
+files vda
+files --- PASS: TestFilesVM (0.06s)
+files --- PASS: TestFilesVM (0.01s)
+files PASS

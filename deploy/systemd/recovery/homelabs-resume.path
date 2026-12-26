@@ -1,0 +1,8 @@
+[Unit]
+Description=Check container dependencies when volume results change
+
+[Path]
+PathChanged=/run/homelabs-recovery/result.json
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+linux-amd64/homelabs: OK
+linux-amd64/homelabs-worker: OK
+linux-amd64/homelabs-recovery: OK
+linux-arm64/homelabs: OK
+linux-arm64/homelabs-worker: OK
+linux-arm64/homelabs-recovery: OK
+e7f0a57ab652e644b612bb8756dc24dc0576949fd51929a29f25447236436edd  dist/homelabs-p09-rc3.tar
+995c38a31a7a488013fdbde5b14e90824a7e4b021b61155d23a3326d061551e6  dist/p09-rc3/SHA256SUMS

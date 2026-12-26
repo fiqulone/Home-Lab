@@ -1,0 +1,10 @@
+[Socket]
+ListenStream=/run/homelabs-console.sock
+SocketMode=0600
+SocketUser=homelabs
+Accept=yes
+MaxConnections=4
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

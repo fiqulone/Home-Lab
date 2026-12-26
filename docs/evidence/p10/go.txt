@@ -1,0 +1,9 @@
+=== RUN   TestUpdates
+--- PASS: TestUpdates (0.01s)
+PASS
+ok  	homelabs/internal/modules/settings	0.013s
+=== RUN   TestAccess
+    access_test.go:379: 2 SSE + 1 WS: metrics headers and event type 765.26µs, WS handshake 2.245153ms, diagnostic round trip 922.164µs
+--- PASS: TestAccess (1.70s)
+PASS
+ok  	homelabs/internal/httpapi	1.717s

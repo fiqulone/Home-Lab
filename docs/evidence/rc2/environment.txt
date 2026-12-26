@@ -1,0 +1,11 @@
+2026-12-26T20:56:13.246535+00:00
+Id=homelabs.service
+LoadState=not-found
+ActiveState=inactive
+Id=homelabs-worker@backup.service
+LoadState=not-found
+ActiveState=inactive
+/run/docker.sock exists: False
+/mnt/homelabs-archive/media-id exists: False
+/etc/credstore.encrypted/homelabs-archive exists: False
+/var/lib/homelabs exists: False

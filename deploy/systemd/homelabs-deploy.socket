@@ -1,0 +1,13 @@
+[Unit]
+Description=Home Labs application operations
+
+[Socket]
+ListenStream=/run/homelabs-deploy.sock
+SocketMode=0600
+SocketUser=homelabs
+Accept=yes
+MaxConnections=4
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

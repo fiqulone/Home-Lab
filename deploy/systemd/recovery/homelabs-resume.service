@@ -1,0 +1,26 @@
+[Unit]
+Description=Resume only explicitly managed Home Labs containers
+After=docker.service homelabs-recovery.service
+ConditionPathExists=/etc/homelabs/recovery.json
+ConditionPathExists=/run/homelabs-recovery/result.json
+ConditionPathExists=/run/docker.sock
+
+[Service]
+Type=oneshot
+User=homelabs-resume
+Group=homelabs-resume
+SupplementaryGroups=docker
+ExecStart=/usr/local/bin/homelabs-recovery resume
+RuntimeDirectory=homelabs-resume
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+TimeoutStartSec=28s
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+MemoryMax=128M
+TasksMax=64

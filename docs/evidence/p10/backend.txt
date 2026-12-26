@@ -1,0 +1,32 @@
+?   	homelabs/cmd/homelabs	[no test files]
+?   	homelabs/cmd/homelabs-recovery	[no test files]
+?   	homelabs/cmd/homelabs-worker	[no test files]
+?   	homelabs/internal/bootstrap	[no test files]
+ok  	homelabs/internal/httpapi	7.456s
+ok  	homelabs/internal/httpapi/middleware	(cached)
+ok  	homelabs/internal/modules/applications	(cached)
+ok  	homelabs/internal/modules/auth	(cached)
+ok  	homelabs/internal/modules/backup	(cached)
+?   	homelabs/internal/modules/database	[no test files]
+ok  	homelabs/internal/modules/home	(cached)
+ok  	homelabs/internal/modules/jobs	(cached)
+ok  	homelabs/internal/modules/monitor	(cached)
+ok  	homelabs/internal/modules/network	(cached)
+ok  	homelabs/internal/modules/sessions	(cached)
+ok  	homelabs/internal/modules/settings	(cached)
+ok  	homelabs/internal/modules/storage	(cached)
+ok  	homelabs/internal/modules/terminal	(cached)
+?   	homelabs/internal/platform/assets	[no test files]
+ok  	homelabs/internal/platform/broker	(cached)
+ok  	homelabs/internal/platform/config	(cached)
+?   	homelabs/internal/platform/secrets	[no test files]
+ok  	homelabs/internal/platform/sqlite	(cached)
+ok  	homelabs/internal/worker	(cached)
+ok  	homelabs/internal/worker/archive	(cached)
+ok  	homelabs/internal/worker/docker	(cached)
+ok  	homelabs/internal/worker/files	(cached)
+ok  	homelabs/internal/worker/protocol	(cached)
+ok  	homelabs/internal/worker/recovery	(cached)
+ok  	homelabs/internal/worker/system	(cached)
+ok  	homelabs/internal/worker/vaults	(cached)
+?   	homelabs/migrations	[no test files]

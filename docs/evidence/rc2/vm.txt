@@ -1,0 +1,146 @@
+archive insmod: can't insert '/modules/005.ko': No such device
+archive NAME   TYPE UUID                                 FSTYPE      SIZE
+archive sda    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+archive sdb    disk                                              68157440
+archive `-sdb1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+archive vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+archive time=2026-12-26T20:56:52Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+archive time=2026-12-26T20:56:52Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+archive time=2026-12-26T20:56:52Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+archive time=2026-12-26T20:56:52Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+archive time=2026-12-26T20:56:52Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+archive time=2026-12-26T20:56:52Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+archive {"At":"2026-12-26T20:56:52.174753758Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:0"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:17"}}}
+archive --- PASS: TestIsolatedRestore (0.93s)
+archive snapshot_test.go:179: DRILL local=false snapshot=47ugglwyueve6s6adxf7zvkyfr stage=tyo7vpehqxdtl67pbrqkzs6oat sha256=59c3299254312574d5c3f438b2a93629a380eed28ebe1ffcd6d320e0ac8390e3 integrity=ok row=ok duration_ms=4
+archive snapshot_test.go:182: DRILL local=true snapshot=47ugglwyueve6s6adxf7zvkyfr stage=hoosv35b5ozhb3tdrppmze3s4f sha256=59c3299254312574d5c3f438b2a93629a380eed28ebe1ffcd6d320e0ac8390e3 integrity=ok row=ok duration_ms=3
+archive ls: can't open '/mnt/homelabs-archive/copies': Permission denied
+archive dd: error writing '/mnt/homelabs-archive/copies/fill': No space left on device
+archive --- PASS: TestFullMedia (0.00s)
+archive /mnt/homelabs/aaaa1111-2222-4333-8444-555555555555/copies/47ugglwyueve6s6adxf7zvkyfr.age: OK
+archive PASS
+files insmod: can't insert '/modules/005.ko': No such device
+files NAME   TYPE UUID                                 FSTYPE      SIZE
+files sda    disk                                              68157440
+files `-sda1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+files sdb    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+files vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+files time=2026-12-26T20:56:56Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T20:56:56Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T20:56:56Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+files time=2026-12-26T20:56:56Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T20:56:56Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+files time=2026-12-26T20:56:56Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+files {"At":"2026-12-26T20:56:56.203377672Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:16"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:1"}}}
+files NAME   UUID                                 FSTYPE
+files sda
+files `-sda1
+files sdb    11111111-2222-4333-8444-555555555555 ext4
+files vda
+files --- PASS: TestFilesVM (0.06s)
+files --- PASS: TestFilesVM (0.01s)
+files PASS
+start insmod: can't insert '/modules/005.ko': No such device
+start ATTACH
+start NAME   TYPE UUID                                 FSTYPE      SIZE
+start sda    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+start sdb    disk                                              68157440
+start `-sdb1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+start vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=blocked
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+start time=2026-12-26T20:57:01Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+start {"At":"2026-12-26T20:57:01.256377566Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:0"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:17"}}}
+start PASS
+reboot insmod: can't insert '/modules/005.ko': No such device
+reboot ATTACH
+reboot NAME   TYPE UUID                                 FSTYPE      SIZE
+reboot sda    disk                                              68157440
+reboot `-sda1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+reboot sdb    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+reboot vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+reboot time=2026-12-26T20:57:06Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+reboot time=2026-12-26T20:57:06Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+reboot time=2026-12-26T20:57:06Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+reboot time=2026-12-26T20:57:06Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+reboot time=2026-12-26T20:57:06Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+reboot time=2026-12-26T20:57:06Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+reboot {"At":"2026-12-26T20:57:06.222506063Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:16"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:1"}}}
+reboot PASS
+missing insmod: can't insert '/modules/005.ko': No such device
+missing NAME   TYPE UUID                                 FSTYPE      SIZE
+missing sda    disk                                              68157440
+missing `-sda1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+missing vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+missing time=2026-12-26T20:57:09Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+missing time=2026-12-26T20:57:09Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=missing
+missing time=2026-12-26T20:57:09Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+missing time=2026-12-26T20:57:09Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+missing time=2026-12-26T20:57:09Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+missing {"At":"2026-12-26T20:57:09.219183586Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"missing","Reason":"not_detected","MountID":"","Number":""},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:1"}}}
+missing touch: /mnt/homelabs/11111111-2222-4333-8444-555555555555/unsafe: Operation not permitted
+missing PASS
+docker insmod: can't insert '/modules/005.ko': No such device
+docker NAME   TYPE UUID                                 FSTYPE      SIZE
+docker sda    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+docker sdb    disk                                              68157440
+docker `-sdb1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+docker vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+docker time=2026-12-26T20:57:12Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+docker time=2026-12-26T20:57:12Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+docker time=2026-12-26T20:57:12Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+docker time=2026-12-26T20:57:12Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+docker time=2026-12-26T20:57:12Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+docker time=2026-12-26T20:57:12Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+docker {"At":"2026-12-26T20:57:12.240374622Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:0"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:17"}}}
+docker sha256:d1574cd657caf71aefea2707ed29b0e3a762957323093a64ee4a96d5cc814da0
+docker WARNING: IPv4 forwarding is disabled. Networking will not work.
+docker 13e58339335bf544b332116561435d500435f7a8f76c90e3f81aaf442117e715
+docker === RUN   TestGuestDeploy
+docker deploy_test.go:163: pull and digest verified
+docker deploy_test.go:182: checkpoint 65
+docker deploy_test.go:182: checkpoint 80
+docker deploy_test.go:182: checkpoint 95
+docker deploy_test.go:182: checkpoint 65
+docker deploy_test.go:182: checkpoint 80
+docker deploy_test.go:187: rollback verified
+docker deploy_test.go:182: checkpoint 65
+docker deploy_test.go:182: checkpoint 80
+docker deploy_test.go:182: checkpoint 95
+docker deploy_test.go:205: runtime stats and logs verified
+docker deploy_test.go:219: non-root PTY, resize and shutdown verified
+docker --- PASS: TestGuestDeploy (18.35s)
+docker PASS
+power insmod: can't insert '/modules/005.ko': No such device
+power NAME   TYPE UUID                                 FSTYPE      SIZE
+power sda    disk                                              68157440
+power `-sda1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+power sdb    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+power vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+power time=2026-12-26T20:57:47Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+power time=2026-12-26T20:57:47Z actor=local-recovery uid=0 action=mount resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+power time=2026-12-26T20:57:47Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=mounted
+power time=2026-12-26T20:57:47Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+power time=2026-12-26T20:57:47Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+power time=2026-12-26T20:57:47Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+power {"At":"2026-12-26T20:57:47.18622105Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:16"},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"32","Number":"8:1"}}}
+power CUT
+dirty insmod: can't insert '/modules/005.ko': No such device
+dirty NAME   TYPE UUID                                 FSTYPE      SIZE
+dirty sda    disk 11111111-2222-4333-8444-555555555555 ext4    67108864
+dirty sdb    disk                                              68157440
+dirty `-sdb1 part aaaa1111-2222-4333-8444-555555555555 ext4    67108864
+dirty vda    disk 43484ebf-880c-4169-a9c1-8b6b5e249f2b ext4   402653184
+dirty time=2026-12-26T20:57:50Z actor=local-recovery uid=0 action=guard resource=11111111-2222-4333-8444-555555555555 outcome=attempt
+dirty time=2026-12-26T20:57:50Z actor=local-recovery uid=0 action=reconcile resource=11111111-2222-4333-8444-555555555555 outcome=needs_check
+dirty time=2026-12-26T20:57:50Z actor=local-recovery uid=0 action=guard resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+dirty time=2026-12-26T20:57:50Z actor=local-recovery uid=0 action=mount resource=aaaa1111-2222-4333-8444-555555555555 outcome=attempt
+dirty time=2026-12-26T20:57:50Z actor=local-recovery uid=0 action=reconcile resource=aaaa1111-2222-4333-8444-555555555555 outcome=mounted
+dirty {"At":"2026-12-26T20:57:50.19003145Z","Volumes":{"11111111-2222-4333-8444-555555555555":{"Status":"needs_check","Reason":"unclean_or_invalid","MountID":"","Number":""},"aaaa1111-2222-4333-8444-555555555555":{"Status":"mounted","Reason":"","MountID":"31","Number":"8:17"}}}
+dirty PASS

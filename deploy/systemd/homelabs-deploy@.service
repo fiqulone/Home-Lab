@@ -1,0 +1,27 @@
+[Unit]
+Description=Home Labs scoped deployment
+After=docker.service
+ConditionPathExists=/run/docker.sock
+
+[Service]
+User=homelabs-deploy
+Group=homelabs-deploy
+SupplementaryGroups=docker
+StandardInput=socket
+StandardOutput=socket
+ExecStart=/usr/local/bin/homelabs-recovery deploy
+RuntimeMaxSec=280
+UMask=0077
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+InaccessiblePaths=-/var/lib/homelabs
+ReadWritePaths=/Panel/HOME/aplikasi /var/cache/homelabs-trivy
+MemoryMax=2G
+TasksMax=96

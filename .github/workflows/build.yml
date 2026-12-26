@@ -1,0 +1,78 @@
+name: Build and verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GOTOOLCHAIN: local
+      GOWORK: "off"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version-file: backend/go.mod
+          cache: false
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - run: python3 scripts/check_comments.py
+      - run: npm ci --prefix frontend --ignore-scripts --no-audit
+      - run: npm audit signatures --prefix frontend
+      - run: npm run build --prefix frontend
+      - run: go -C backend mod download
+      - run: go -C backend mod verify
+      - run: go -C backend mod tidy -diff
+      - run: git diff --exit-code -- backend/go.mod backend/go.sum frontend/package-lock.json
+      - run: go -C backend vet ./...
+      - run: go -C backend test -race -count=1 -timeout=3m ./...
+      - name: Build candidate or stable tag
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            python3 scripts/build.py --version "$GITHUB_REF_NAME"
+            echo "STABLE_TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          else
+            python3 scripts/build.py
+          fi
+      - run: sha256sum -c SHA256SUMS
+        working-directory: dist
+      - run: python3 tests/server_test.py dist/linux-amd64/homelabs
+      - run: python3 tests/setup_test.py dist/linux-amd64/homelabs
+      - name: Prepare isolated test tools
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-user oathtool
+          apt-get download nginx
+          dpkg-deb -x nginx_*.deb nginx
+      - run: python3 tests/access_test.py dist/linux-amd64/homelabs
+      - run: python3 tests/server_test.py dist/linux-arm64/homelabs
+        env:
+          TEST_EMULATOR: /usr/bin/qemu-aarch64
+      - run: python3 tests/proxy_test.py
+        env:
+          NGINX_BIN: ${{ runner.temp }}/nginx/usr/sbin/nginx
+      - run: python3 scripts/package_candidate.py dist homelabs-linux.tar
+      - name: Prepare unsigned GitHub release assets
+        if: env.STABLE_TAG != ''
+        run: |
+          python3 scripts/github_assets.py dist "$STABLE_TAG" "releases/$STABLE_TAG.md" "$RUNNER_TEMP/release-assets"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: env.STABLE_TAG != ''
+        with:
+          name: unsigned-${{ env.STABLE_TAG }}
+          path: ${{ runner.temp }}/release-assets
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: homelabs-linux
+          path: homelabs-linux.tar
+          if-no-files-found: error
+          retention-days: 7

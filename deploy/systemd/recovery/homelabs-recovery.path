@@ -1,0 +1,11 @@
+[Unit]
+Description=Recheck approved Home Labs devices after changes
+
+[Path]
+PathChanged=/var/lib/homelabs-volumes/approved.json
+PathChanged=/dev/disk/by-uuid
+TriggerLimitIntervalSec=30s
+TriggerLimitBurst=20
+
+[Install]
+WantedBy=multi-user.target

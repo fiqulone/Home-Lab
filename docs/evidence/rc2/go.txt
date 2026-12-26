@@ -1,0 +1,109 @@
+=== RUN   TestFirstFactor
+--- PASS: TestFirstFactor (1.23s)
+=== RUN   TestThrottle
+--- PASS: TestThrottle (3.97s)
+=== RUN   TestHashCapacity
+--- PASS: TestHashCapacity (0.00s)
+=== RUN   TestThrottleSurvivesRestart
+--- PASS: TestThrottleSurvivesRestart (0.26s)
+PASS
+ok  	homelabs/internal/modules/auth	5.476s
+=== RUN   TestRotateAndRecover
+--- PASS: TestRotateAndRecover (1.33s)
+=== RUN   TestAuditAtomicity
+--- PASS: TestAuditAtomicity (0.82s)
+=== RUN   TestRepositoryEvidence
+--- PASS: TestRepositoryEvidence (0.93s)
+=== RUN   TestDatabaseRegistration
+--- PASS: TestDatabaseRegistration (1.05s)
+=== RUN   TestFileJob
+--- PASS: TestFileJob (0.94s)
+=== RUN   TestRegistryAndKits
+--- PASS: TestRegistryAndKits (1.12s)
+=== RUN   TestArchiveWorkflow
+--- PASS: TestArchiveWorkflow (1.26s)
+=== RUN   TestScopedGuard
+--- PASS: TestScopedGuard (4.25s)
+=== RUN   TestRolePermissions
+--- PASS: TestRolePermissions (0.00s)
+=== RUN   TestResourceGrants
+--- PASS: TestResourceGrants (0.80s)
+=== RUN   TestStreamRevoked
+--- PASS: TestStreamRevoked (0.57s)
+=== RUN   TestJobOwnershipAndRole
+=== RUN   TestJobOwnershipAndRole/viewer
+=== RUN   TestJobOwnershipAndRole/operator
+=== RUN   TestJobOwnershipAndRole/administrator
+--- PASS: TestJobOwnershipAndRole (1.65s)
+    --- PASS: TestJobOwnershipAndRole/viewer (0.60s)
+    --- PASS: TestJobOwnershipAndRole/operator (0.49s)
+    --- PASS: TestJobOwnershipAndRole/administrator (0.55s)
+=== RUN   TestNetworkRollback
+--- PASS: TestNetworkRollback (0.84s)
+=== RUN   TestDeferredActivation
+--- PASS: TestDeferredActivation (0.90s)
+=== RUN   TestMFAAndRecovery
+--- PASS: TestMFAAndRecovery (0.52s)
+=== RUN   TestReauthentication
+--- PASS: TestReauthentication (0.70s)
+=== RUN   TestRevoke
+--- PASS: TestRevoke (0.77s)
+=== RUN   TestChallengeBounds
+--- PASS: TestChallengeBounds (0.80s)
+=== RUN   TestAbsoluteExpiry
+--- PASS: TestAbsoluteExpiry (1.31s)
+=== RUN   TestRoleChange
+--- PASS: TestRoleChange (0.47s)
+=== RUN   TestSetupWindow
+--- PASS: TestSetupWindow (0.07s)
+=== RUN   TestTerminalScope
+--- PASS: TestTerminalScope (0.78s)
+PASS
+ok  	homelabs/internal/modules/sessions	21.932s
+=== RUN   TestAccess
+    access_test.go:379: 2 SSE + 1 WS: metrics headers and event type 1.242181ms, WS handshake 38.263493ms, diagnostic round trip 1.62202ms
+--- PASS: TestAccess (2.62s)
+=== RUN   TestAccessOrigin
+--- PASS: TestAccessOrigin (0.00s)
+=== RUN   TestAccessLimits
+--- PASS: TestAccessLimits (0.00s)
+=== RUN   TestConsoleCapacity
+--- PASS: TestConsoleCapacity (0.00s)
+=== RUN   TestPreview
+--- PASS: TestPreview (0.00s)
+=== RUN   TestRouter
+--- PASS: TestRouter (0.00s)
+=== RUN   TestPrivateHealth
+--- PASS: TestPrivateHealth (0.00s)
+=== RUN   TestInitialSetup
+=== RUN   TestInitialSetup/totp
+=== RUN   TestInitialSetup/deferred
+--- PASS: TestInitialSetup (0.77s)
+    --- PASS: TestInitialSetup/totp (0.37s)
+    --- PASS: TestInitialSetup/deferred (0.40s)
+PASS
+ok  	homelabs/internal/httpapi	3.405s
+=== RUN   TestComplianceEvidence
+=== RUN   TestComplianceEvidence/ok
+=== RUN   TestComplianceEvidence/governance
+=== RUN   TestComplianceEvidence/expired
+=== RUN   TestComplianceEvidence/checksum
+=== RUN   TestComplianceEvidence/version
+=== RUN   TestComplianceEvidence/missing
+--- PASS: TestComplianceEvidence (0.02s)
+    --- PASS: TestComplianceEvidence/ok (0.00s)
+    --- PASS: TestComplianceEvidence/governance (0.00s)
+    --- PASS: TestComplianceEvidence/expired (0.01s)
+    --- PASS: TestComplianceEvidence/checksum (0.00s)
+    --- PASS: TestComplianceEvidence/version (0.01s)
+    --- PASS: TestComplianceEvidence/missing (0.00s)
+=== RUN   TestIsolatedRestore
+    snapshot_test.go:179: DRILL local=false snapshot=bd2wzs6zuz3h3oje4vvzdl5yhc stage=p4krnpisgxir5w6sv6qq2ik4rn sha256=33805543ad25f8747029bdacb944ef236bd763578093d752f3c354f6cb17998d integrity=ok row=ok duration_ms=20
+--- PASS: TestIsolatedRestore (0.24s)
+=== RUN   TestFullMedia
+    snapshot_test.go:188: requires disposable QEMU archive disk
+--- SKIP: TestFullMedia (0.00s)
+=== RUN   TestCopyIntegrity
+--- PASS: TestCopyIntegrity (0.04s)
+PASS
+ok  	homelabs/internal/worker/archive	0.315s

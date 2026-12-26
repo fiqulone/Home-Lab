@@ -1,0 +1,116 @@
+
+added 55 packages in 4s
+
+> build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2355 modules transformed.
+rendering chunks...
+computing gzip size...
+../backend/internal/platform/assets/dist/index.html                                0.39 kB │ gzip:   0.26 kB
+../backend/internal/platform/assets/dist/assets/pdf.worker.min-CIqJB0yW.mjs    1,271.92 kB
+../backend/internal/platform/assets/dist/assets/HomeView-DQ1WGACw.css              0.44 kB │ gzip:   0.27 kB
+../backend/internal/platform/assets/dist/assets/SettingsView-DrS1Bn6h.css          0.91 kB │ gzip:   0.37 kB
+../backend/internal/platform/assets/dist/assets/profile-5C8HRxIa.css               0.99 kB │ gzip:   0.48 kB
+../backend/internal/platform/assets/dist/assets/MonitorView-DNaoXcuj.css           0.99 kB │ gzip:   0.43 kB
+../backend/internal/platform/assets/dist/assets/LivePulse-yIOOzSlH.css             1.06 kB │ gzip:   0.43 kB
+../backend/internal/platform/assets/dist/assets/SecurityView-BEY-w7jl.css          1.21 kB │ gzip:   0.52 kB
+../backend/internal/platform/assets/dist/assets/Drives-BnYmDkMA.css                1.25 kB │ gzip:   0.53 kB
+../backend/internal/platform/assets/dist/assets/TerminalView-BXsn1-Ih.css          1.54 kB │ gzip:   0.61 kB
+../backend/internal/platform/assets/dist/assets/DatabaseView-BCTTeDX1.css          1.94 kB │ gzip:   0.70 kB
+../backend/internal/platform/assets/dist/assets/ContainerView-yBTIuNHU.css         2.27 kB │ gzip:   0.79 kB
+../backend/internal/platform/assets/dist/assets/BackupView-nOivKBmN.css            2.93 kB │ gzip:   0.84 kB
+../backend/internal/platform/assets/dist/assets/FileManagerView-KdsebADh.css       3.55 kB │ gzip:   1.07 kB
+../backend/internal/platform/assets/dist/assets/ApplicationsView-gI-YCLnz.css      3.56 kB │ gzip:   1.10 kB
+../backend/internal/platform/assets/dist/assets/LoginView-D0G59jZf.css             5.81 kB │ gzip:   1.75 kB
+../backend/internal/platform/assets/dist/assets/index-DyQ1TSET.css                 6.27 kB │ gzip:   2.22 kB
+../backend/internal/platform/assets/dist/assets/arrow-right-C2kxCNtQ.js            0.19 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/arrow-left-gIIwuDGG.js             0.19 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/arrow-up-right-BvkAohWG.js         0.19 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/search-CkwJ6y9v.js                 0.20 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/database-Chjry7qn.js               0.26 kB │ gzip:   0.22 kB
+../backend/internal/platform/assets/dist/assets/folder-open-BBVfZP7A.js            0.31 kB │ gzip:   0.24 kB
+../backend/internal/platform/assets/dist/assets/refresh-cw-DsWTShSm.js             0.34 kB │ gzip:   0.25 kB
+../backend/internal/platform/assets/dist/assets/PendingView-gjPfcu3L.js            0.41 kB │ gzip:   0.31 kB
+../backend/internal/platform/assets/dist/assets/MonitorView-CqHrCGJ2.js            0.43 kB │ gzip:   0.32 kB
+../backend/internal/platform/assets/dist/assets/shield-check-CNRcNfCy.js           0.67 kB │ gzip:   0.41 kB
+../backend/internal/platform/assets/dist/assets/inventory-hyTv6e0Q.js              1.43 kB │ gzip:   0.82 kB
+../backend/internal/platform/assets/dist/assets/HomeView-B8lwC5HW.js               1.61 kB │ gzip:   0.98 kB
+../backend/internal/platform/assets/dist/assets/LivePulse-BGHdGmeP.js              2.65 kB │ gzip:   1.50 kB
+../backend/internal/platform/assets/dist/assets/SettingsView-CbfJrlx_.js           2.91 kB │ gzip:   1.40 kB
+../backend/internal/platform/assets/dist/assets/NetworkView-DDm756I4.js            3.01 kB │ gzip:   1.49 kB
+../backend/internal/platform/assets/dist/assets/ContainerView-CfB46wDC.js          4.72 kB │ gzip:   2.03 kB
+../backend/internal/platform/assets/dist/assets/Drives-CLzhHBde.js                 5.10 kB │ gzip:   2.42 kB
+../backend/internal/platform/assets/dist/assets/SecurityView-D16PudDG.js           6.85 kB │ gzip:   2.71 kB
+../backend/internal/platform/assets/dist/assets/TerminalView-BLC46gjo.js           8.26 kB │ gzip:   3.61 kB
+../backend/internal/platform/assets/dist/assets/DatabaseView-iqQa5U7u.js           9.48 kB │ gzip:   3.80 kB
+../backend/internal/platform/assets/dist/assets/FileManagerView-eR_2EgNq.js       11.15 kB │ gzip:   4.80 kB
+../backend/internal/platform/assets/dist/assets/LoginView-CU-k7JoM.js             11.74 kB │ gzip:   4.67 kB
+../backend/internal/platform/assets/dist/assets/BackupView-CPaVoVB_.js            17.33 kB │ gzip:   6.10 kB
+../backend/internal/platform/assets/dist/assets/ApplicationsView-B6J6WC4M.js      20.81 kB │ gzip:   7.59 kB
+../backend/internal/platform/assets/dist/assets/index-DOLGKGkK.js                135.08 kB │ gzip:  50.07 kB
+../backend/internal/platform/assets/dist/assets/pdf-DnloWjiT.js                  451.89 kB │ gzip: 135.88 kB
+✓ built in 3.99s
+
+added 55 packages in 2s
+
+> build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2355 modules transformed.
+rendering chunks...
+computing gzip size...
+../backend/internal/platform/assets/dist/index.html                                0.39 kB │ gzip:   0.26 kB
+../backend/internal/platform/assets/dist/assets/pdf.worker.min-CIqJB0yW.mjs    1,271.92 kB
+../backend/internal/platform/assets/dist/assets/HomeView-DQ1WGACw.css              0.44 kB │ gzip:   0.27 kB
+../backend/internal/platform/assets/dist/assets/SettingsView-DrS1Bn6h.css          0.91 kB │ gzip:   0.37 kB
+../backend/internal/platform/assets/dist/assets/profile-5C8HRxIa.css               0.99 kB │ gzip:   0.48 kB
+../backend/internal/platform/assets/dist/assets/MonitorView-DNaoXcuj.css           0.99 kB │ gzip:   0.43 kB
+../backend/internal/platform/assets/dist/assets/LivePulse-yIOOzSlH.css             1.06 kB │ gzip:   0.43 kB
+../backend/internal/platform/assets/dist/assets/SecurityView-BEY-w7jl.css          1.21 kB │ gzip:   0.52 kB
+../backend/internal/platform/assets/dist/assets/Drives-BnYmDkMA.css                1.25 kB │ gzip:   0.53 kB
+../backend/internal/platform/assets/dist/assets/TerminalView-BXsn1-Ih.css          1.54 kB │ gzip:   0.61 kB
+../backend/internal/platform/assets/dist/assets/DatabaseView-BCTTeDX1.css          1.94 kB │ gzip:   0.70 kB
+../backend/internal/platform/assets/dist/assets/ContainerView-yBTIuNHU.css         2.27 kB │ gzip:   0.79 kB
+../backend/internal/platform/assets/dist/assets/BackupView-nOivKBmN.css            2.93 kB │ gzip:   0.84 kB
+../backend/internal/platform/assets/dist/assets/FileManagerView-KdsebADh.css       3.55 kB │ gzip:   1.07 kB
+../backend/internal/platform/assets/dist/assets/ApplicationsView-gI-YCLnz.css      3.56 kB │ gzip:   1.10 kB
+../backend/internal/platform/assets/dist/assets/LoginView-D0G59jZf.css             5.81 kB │ gzip:   1.75 kB
+../backend/internal/platform/assets/dist/assets/index-DyQ1TSET.css                 6.27 kB │ gzip:   2.22 kB
+../backend/internal/platform/assets/dist/assets/arrow-right-C2kxCNtQ.js            0.19 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/arrow-left-gIIwuDGG.js             0.19 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/arrow-up-right-BvkAohWG.js         0.19 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/search-CkwJ6y9v.js                 0.20 kB │ gzip:   0.18 kB
+../backend/internal/platform/assets/dist/assets/database-Chjry7qn.js               0.26 kB │ gzip:   0.22 kB
+../backend/internal/platform/assets/dist/assets/folder-open-BBVfZP7A.js            0.31 kB │ gzip:   0.24 kB
+../backend/internal/platform/assets/dist/assets/refresh-cw-DsWTShSm.js             0.34 kB │ gzip:   0.25 kB
+../backend/internal/platform/assets/dist/assets/PendingView-gjPfcu3L.js            0.41 kB │ gzip:   0.31 kB
+../backend/internal/platform/assets/dist/assets/MonitorView-CqHrCGJ2.js            0.43 kB │ gzip:   0.32 kB
+../backend/internal/platform/assets/dist/assets/shield-check-CNRcNfCy.js           0.67 kB │ gzip:   0.41 kB
+../backend/internal/platform/assets/dist/assets/inventory-hyTv6e0Q.js              1.43 kB │ gzip:   0.82 kB
+../backend/internal/platform/assets/dist/assets/HomeView-B8lwC5HW.js               1.61 kB │ gzip:   0.98 kB
+../backend/internal/platform/assets/dist/assets/LivePulse-BGHdGmeP.js              2.65 kB │ gzip:   1.50 kB
+../backend/internal/platform/assets/dist/assets/SettingsView-CbfJrlx_.js           2.91 kB │ gzip:   1.40 kB
+../backend/internal/platform/assets/dist/assets/NetworkView-DDm756I4.js            3.01 kB │ gzip:   1.49 kB
+../backend/internal/platform/assets/dist/assets/ContainerView-CfB46wDC.js          4.72 kB │ gzip:   2.03 kB
+../backend/internal/platform/assets/dist/assets/Drives-CLzhHBde.js                 5.10 kB │ gzip:   2.42 kB
+../backend/internal/platform/assets/dist/assets/SecurityView-D16PudDG.js           6.85 kB │ gzip:   2.71 kB
+../backend/internal/platform/assets/dist/assets/TerminalView-BLC46gjo.js           8.26 kB │ gzip:   3.61 kB
+../backend/internal/platform/assets/dist/assets/DatabaseView-iqQa5U7u.js           9.48 kB │ gzip:   3.80 kB
+../backend/internal/platform/assets/dist/assets/FileManagerView-eR_2EgNq.js       11.15 kB │ gzip:   4.80 kB
+../backend/internal/platform/assets/dist/assets/LoginView-CU-k7JoM.js             11.74 kB │ gzip:   4.67 kB
+../backend/internal/platform/assets/dist/assets/BackupView-CPaVoVB_.js            17.33 kB │ gzip:   6.10 kB
+../backend/internal/platform/assets/dist/assets/ApplicationsView-B6J6WC4M.js      20.81 kB │ gzip:   7.59 kB
+../backend/internal/platform/assets/dist/assets/index-DOLGKGkK.js                135.08 kB │ gzip:  50.07 kB
+../backend/internal/platform/assets/dist/assets/pdf-DnloWjiT.js                  451.89 kB │ gzip: 135.88 kB
+✓ built in 3.52s
+54eb7012aa0797ffc79f26833f2b87761a3bb27a96543f24bf640a9494167626  linux-amd64/homelabs
+83d9f37048ad3336ed2fc080da4c7008f360585cd29d74615dce14ddaba7eefa  linux-amd64/homelabs-worker
+013aecddd2e17c339c9991b86a710262c11ee6ba7640202b1d8293bd44f77d67  linux-amd64/homelabs-recovery
+cda7abb60f32ec3d3348cf94ec498cffcc21518c34d662c131953cb9383ec773  linux-arm64/homelabs
+c51af47d390cbdefb33b1ea4d6f262f00836517e4a876333a14b745b69c682d8  linux-arm64/homelabs-worker
+8261ef5abe82f3d3483d44539736d9bf9523507cae04196560b4888e62391f2e  linux-arm64/homelabs-recovery

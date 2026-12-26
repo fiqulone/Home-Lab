@@ -1,0 +1,23 @@
+[Unit]
+Description=Read Docker published TCP ports
+After=docker.service
+
+[Service]
+User=homelabs-resume
+Group=homelabs-resume
+SupplementaryGroups=docker
+StandardInput=socket
+StandardOutput=socket
+ExecStart=/usr/local/bin/homelabs-recovery ports
+RuntimeMaxSec=6
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/var/lib/homelabs
+MemoryMax=128M
+TasksMax=64

@@ -1,0 +1,4 @@
+1366 login → mfa → deploy → visit → file → database → backup → review → reauth → stage → logout
+768 login → mfa → deploy → visit → file → database → backup → review → reauth → stage → logout
+390 login → mfa → deploy → visit → file → database → backup → review → reauth → stage → logout
+320 login → mfa → deploy → visit → file → database → backup → review → reauth → stage → logout

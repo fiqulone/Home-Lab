@@ -1,0 +1,66 @@
+amd64 setup OK
+amd64 access OK
+amd64 server OK
+arm64 setup OK
+arm64 access OK
+arm64 server OK
+enroll /shelves OK
+enroll /capsules OK
+enroll /vaults OK
+enroll /archive OK
+enroll /console OK
+enroll /links OK
+enroll /controls OK
+enroll TOTP enrolled, recovery codes available, current session: Configured OK
+enroll /shield OK
+enroll /vitals OK
+enroll MFA, catalog, logout, fresh context OK
+Restart: login OK
+defer TOTP not enrolled: Warning OK
+/lab/shield/totp/enroll 429 Retry-After 1
+defer Tampilkan kunci TOTP conceal and reveal OK
+defer Tampilkan kode pemulihan conceal and reveal OK
+/lab/access/login 429 Retry-After 2
+defer /shelves OK
+defer /capsules OK
+defer /vaults OK
+defer /archive OK
+defer /console OK
+defer /links OK
+defer /controls OK
+defer TOTP enrolled, recovery codes available, current session: Configured OK
+defer /shield OK
+defer /vitals OK
+defer MFA, catalog, logout, fresh context OK
+Restart: login OK
+{
+  "binary_sha256": "54eb7012aa0797ffc79f26833f2b87761a3bb27a96543f24bf640a9494167626",
+  "host": {
+    "arch": "x86_64",
+    "kernel": "6.12.122+deb13-amd64",
+    "available_cpus": 4,
+    "ticks_per_second": 100
+  },
+  "start_utc": "2026-12-26T21:45:44.139484+00:00",
+  "requests_per_second": 4039.19,
+  "startup_first_html_ms": 35.14,
+  "entry_bytes": 141743,
+  "entry_gzip_estimate": 52237,
+  "idle": {
+    "seconds": 5.001,
+    "cpu_one_core_pct": 0.0,
+    "end_rss_mib": 18.59
+  },
+  "load": {
+    "seconds": 0.495,
+    "cpu_one_core_pct": 80.78,
+    "end_rss_mib": 22.02
+  },
+  "requests": 2000,
+  "latency_ms": {
+    "50": 0.871,
+    "95": 1.87,
+    "99": 2.695
+  },
+  "manifest_sha256": "65ffed74eb7690d3e479e371e8bfadc1e4989849d7da3874421f015bf4aa99bc"
+}

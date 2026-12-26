@@ -1,0 +1,13 @@
+[Unit]
+Description=Home Labs Docker TCP inventory
+
+[Socket]
+ListenStream=/run/homelabs-ports.sock
+SocketMode=0600
+SocketUser=homelabs
+Accept=yes
+MaxConnections=2
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

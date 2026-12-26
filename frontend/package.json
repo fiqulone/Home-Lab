@@ -1,0 +1,19 @@
+{
+  "name": "home-labs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.96.0",
+    "@vitejs/plugin-vue": "6.1.2",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vue": "3.5.48",
+    "vue-router": "4.6.5",
+    "vue-tsc": "3.4.4"
+  }
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=Check and mount approved Home Labs volumes
+After=local-fs.target systemd-udevd.service
+Before=docker.service homelabs-worker@system.service
+ConditionPathExists=/etc/homelabs/recovery.json
+ConditionPathExists=/var/lib/homelabs-volumes/approved.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/homelabs-recovery recovery
+RuntimeDirectory=homelabs-recovery
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+UMask=0022
+TimeoutStartSec=28s
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_LINUX_IMMUTABLE CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+MemoryMax=128M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

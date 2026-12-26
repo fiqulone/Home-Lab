@@ -1,0 +1,41 @@
+[Unit]
+Description=Home Labs panel
+After=network.target homelabs-worker@system.service
+Wants=homelabs-worker@system.service
+
+[Service]
+Type=exec
+User=homelabs
+Group=homelabs
+SupplementaryGroups=homelabs-system homelabs-files
+StateDirectory=homelabs
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/local/bin/homelabs -listen 127.0.0.1:8080 -state-dir /var/lib/homelabs -shutdown-timeout 10s
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=15s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+InaccessiblePaths=-/run/docker.sock -/run/containerd -/run/podman
+TasksMax=128
+MemoryMax=512M
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

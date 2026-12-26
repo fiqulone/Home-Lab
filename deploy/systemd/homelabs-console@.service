@@ -1,0 +1,19 @@
+[Service]
+User=homelabs-deploy
+Group=homelabs-deploy
+SupplementaryGroups=docker
+StandardInput=socket
+StandardOutput=socket
+ExecStart=/usr/local/bin/homelabs-recovery console
+RuntimeMaxSec=135
+UMask=0077
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/var/lib/homelabs
+MemoryMax=128M
+TasksMax=32
