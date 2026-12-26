@@ -8,6 +8,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"net/netip"
+	"os"
 	"sync"
 	"time"
 
@@ -65,6 +66,15 @@ func hash(token string) []byte {
 	return digest[:]
 }
 
+func localLogin(ip netip.Addr) bool {
+	if ip.IsLoopback() {
+		return true
+	}
+	lan, err := netip.ParsePrefix(os.Getenv("HOMELABS_LOCAL_LOGIN_SUBNET"))
+	return err == nil && lan == lan.Masked() && lan.Bits() >= 24 &&
+		lan.Addr().Is4() && lan.Addr().IsPrivate() && lan.Contains(ip)
+}
+
 func (s *Service) Begin(ctx context.Context, name string, password []byte, ip netip.Addr, old string) (string, bool, error) {
 	id, err := s.auth.VerifyPassword(ctx, name, password, ip)
 	if err != nil {
@@ -74,7 +84,7 @@ func (s *Service) Begin(ctx context.Context, name string, password []byte, ip ne
 	required := true
 	err = s.store.Transaction(ctx, func(tx *sql.Tx) error {
 		now := s.now()
-		if ip.IsLoopback() {
+		if localLogin(ip) {
 			var deferred bool
 			if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM deferred_totp d JOIN users u ON u.id=d.user_id WHERE u.id=? AND u.mfa_enabled=0)`, id).Scan(&deferred); err != nil {
 				return err

@@ -159,7 +159,7 @@ async function submit(skip = false) {
             <template v-else>
               <div class="shield"><ShieldCheck /></div>
               <h1 tabindex="-1">Secure your account</h1>
-              <p v-if="!enrolling">TOTP adds a second check when you sign in. If you skip it, only your password protects local access. You can enable TOTP later in Security.</p>
+              <p v-if="!enrolling">Use an authenticator app for extra protection. If you skip this step, local sign-in only requires your password. You can set up TOTP later in <strong>Security → Autentikator TOTP</strong>.</p>
               <template v-else>
               <p>Add Home Labs for {{ username }} to your authenticator. Enter this key manually and choose time-based codes.</p>
               <pre>{{ seed }}</pre>
@@ -169,7 +169,7 @@ async function submit(skip = false) {
             </template>
             <p v-if="error" role="alert">{{ error }}</p>
             <button class="primary">{{ busy ? 'Checking…' : step===1 ? 'Continue' : enrolling ? 'Verify and create account' : 'Set up TOTP' }}<ArrowRight /></button>
-            <button v-if="step===2 && !enrolling" type="button" class="back" @click="submit(true)">Skip for now</button>
+            <button v-if="step===2 && !enrolling" type="button" class="later" @click="submit(true)">Skip for now</button>
             <button v-if="enrolling" type="button" class="back" @click="enrolling=false;code='';error=''">Back to options</button>
             <button type="button" class="back" @click="reset(); navigate(0)"><ArrowLeft />Back to welcome</button>
           </fieldset>
@@ -207,6 +207,8 @@ button:focus-visible { outline:2px solid #527a28; outline-offset:3px }
 .primary { background:#f28c38; color:#251b11; width:100%; min-height:49px; font-weight:690; border-radius:13px; box-shadow:0 5px 12px #f28c3824; margin-top:17px }
 .primary:hover { background:#f49b52 }
 .back { width:100% }
+.later { width:100%; margin-top:10px; min-height:46px; border:1px solid #b9c9a9; border-radius:13px; color:#385225; background:#ffffff80 }
+.later:hover { background:#edf4e2 }
 fieldset { min-width:0; border:0; padding:0; margin:0 }
 label { display:block; margin:15px 0 7px; font-size:12px; font-weight:650 }
 .field { border:1px solid #dce4d5; border-radius:12px; background:#ffffffa0; min-height:46px; padding:0 12px; color:#74905a }

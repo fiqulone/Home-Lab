@@ -93,6 +93,7 @@ func makeFixture(t *testing.T, deferred bool) *fixture {
 }
 
 func TestDeferredActivation(t *testing.T) {
+	t.Setenv("HOMELABS_LOCAL_LOGIN_SUBNET", "192.168.1.0/24")
 	ctx := t.Context()
 	f := makeFixture(t, true)
 	if _, _, err := f.Begin(ctx, "owner", f.pass, netip.MustParseAddr("192.0.2.1"), ""); !errors.Is(err, auth.ErrDenied) {
@@ -106,7 +107,7 @@ func TestDeferredActivation(t *testing.T) {
 		return token
 	}
 	first := login("127.0.0.1")
-	second := login("127.0.0.2")
+	second := login("192.168.1.12")
 	seed, err := f.StartTOTP(ctx, first, f.pass, netip.MustParseAddr("127.0.0.3"))
 	if err != nil {
 		t.Fatal(err)
@@ -130,8 +131,17 @@ func TestDeferredActivation(t *testing.T) {
 	if a, err := f.Activity(ctx, next); err != nil || !a.TOTP || a.RecoveryCount != 8 {
 		t.Fatal("pending MFA", err)
 	}
-	if _, required, err := f.Begin(ctx, "owner", f.pass, netip.MustParseAddr("127.0.0.4"), ""); err != nil || !required {
+	if _, required, err := f.Begin(ctx, "owner", f.pass, netip.MustParseAddr("192.168.1.13"), ""); err != nil || !required {
 		t.Fatal("MFA missing", err)
+	}
+}
+
+func TestLocalLoginScope(t *testing.T) {
+	for _, subnet := range []string{"", "invalid", "0.0.0.0/0", "192.168.0.0/16", "192.168.2.0/24", "192.168.1.1/24", "203.0.113.0/24"} {
+		t.Setenv("HOMELABS_LOCAL_LOGIN_SUBNET", subnet)
+		if localLogin(netip.MustParseAddr("192.168.1.12")) || localLogin(netip.MustParseAddr("203.0.113.12")) {
+			t.Fatal(subnet)
+		}
 	}
 }
 
