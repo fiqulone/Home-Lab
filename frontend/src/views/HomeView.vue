@@ -3,7 +3,6 @@ import { modules } from '../router'
 import { computed } from 'vue'
 import { available, installed } from '../api/deploy'
 import LivePulse from '../components/LivePulse.vue'
-import Drives from '../components/Drives.vue'
 import { inventory, online } from '../api/inventory'
 import { ArrowUpRight } from '@lucide/vue'
 
@@ -24,9 +23,9 @@ const onlineItems = computed(() => {
         {{ meta.title }}
       </RouterLink>
     </nav>
-    <div class="resources"><LivePulse /><Drives /></div>
+    <div class="resources"><LivePulse desktop /></div>
     <section class="online">
-      <h2>Online apps</h2>
+      <h2>Online applications <small v-if="!status">{{ onlineItems.length }} online</small></h2>
       <p v-if="status" role="status">{{ status }} <button @click="refresh">Muat ulang</button></p>
       <p v-else-if="!onlineItems.length">Belum ada aplikasi online yang dapat diakses.</p>
       <a v-for="kit in onlineItems" :key="kit.id" :href="kit.url" target="_blank" rel="noopener noreferrer">
@@ -38,8 +37,36 @@ const onlineItems = computed(() => {
 
 <style scoped>
 .resources { min-width: 0 }
-.online { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: 12px }
-.online h2 { font-size: 17px }
+.workspace { padding-top:28px; row-gap:20px; color:#253429 }
+.shortcuts { font-weight:700; font-size:12px }
+.shortcuts a { gap:11px }
+.shortcuts img { width:60px; height:60px }
+.online { grid-column: 1/-1; border-top: 1px solid #dae5cd; padding:14px 0 10px; margin-inline:-1.65vw }
+.online h2 { font-size:14px; margin:0; display:flex; justify-content:space-between; align-items:center }
+.online small { font-size:11px; color:#637754; font-weight:500 }
+.online small::before { content:""; display:inline-block; width:7px; height:7px; background:#85aa37; border-radius:50%; margin-right:6px }
+.online p { font-size:12px }
 .online p { color: #54634d }
 .online a, .online button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--lime); margin: 0 8px 8px 0; overflow-wrap: anywhere; max-width: 100% }
+.online a { margin-top:14px }
+@media(min-width:681px) and (max-width:950px) {
+  .shortcuts img { width:51px; height:51px }
+}
+@media(max-width:680px) {
+  .workspace { padding:9px 13px 10px; gap:12px; grid-template-columns:minmax(0,1fr) }
+  .shortcuts { font-size:11px }
+  .shortcuts a { min-height:82px; gap:8px }
+  .shortcuts img { width:43px; height:43px }
+  .online { margin:0 1px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .shortcuts a,.resources,.online { animation:enter .4s cubic-bezier(.22,.8,.3,1) backwards }
+  .shortcuts a:nth-child(n+4) { animation-delay:45ms }
+  .shortcuts a:nth-child(n+7) { animation-delay:90ms }
+  .shortcuts a:nth-child(10),.online { animation-delay:135ms }
+  .shortcuts img { transition:transform .25s cubic-bezier(.2,.8,.25,1.45) }
+  .shortcuts a:hover img { transform:translateY(-4px) scale(1.06) }
+  .shortcuts a:active img { transform:scale(.94) }
+}
+@keyframes enter { from { opacity:0; transform:translateY(9px) } }
 </style>
