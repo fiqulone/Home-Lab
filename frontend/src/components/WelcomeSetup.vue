@@ -94,7 +94,7 @@ async function submit(skip = false) {
 </script>
 
 <template>
-  <main class="setup" lang="en">
+  <main class="setup" :class="{ registration: step===1 && open }" lang="en">
     <div class="scene">
       <div class="art">
         <div class="brand"><Orbit />Home Labs</div>
@@ -103,6 +103,7 @@ async function submit(skip = false) {
       <section ref="panel" aria-label="Home Labs setup">
         <div class="progress" :aria-label="`Step ${Math.min(step+1,3)} of 3`">
           <span v-for="n in 3" :key="n" :class="{ current: step === n-1, done: step >= n }" />
+          <b v-if="step===1 && open">Step 2 of 3</b>
         </div>
         <template v-if="step===3">
           <h1 tabindex="-1">Save your recovery codes</h1>
@@ -128,8 +129,10 @@ async function submit(skip = false) {
         <form v-else autocomplete="off" @submit.prevent="submit()" @input="error=''">
           <fieldset :disabled="busy">
             <template v-if="step===1">
-              <h1>Create admin</h1>
-              <p>Create the first administrator account for this server.</p>
+              <div class="identity">
+                <div class="avatar" aria-hidden="true"><template v-if="username">{{ username.slice(0,1).toUpperCase() }}</template><UserRound v-else /></div>
+                <h1>Create your <em>admin account.</em></h1>
+              </div>
               <label for="username">Username</label>
               <div class="field"><UserRound /><input id="username" v-model="username" name="username" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{2,63}" title="3–64 characters, starting with a letter or digit" maxlength="64" autocapitalize="none" spellcheck="false" placeholder="Choose a username" /></div>
               <template v-for="(label,i) in ['Password','Confirm password']" :key="label">
@@ -140,12 +143,15 @@ async function submit(skip = false) {
                   <input v-else id="confirm" v-model="repeat" autocomplete="new-password" :type="show[i]?'text':'password'" required placeholder="Repeat your password" />
                   <button type="button" :aria-label="`${show[i]?'Hide':'Show'} ${label.toLowerCase()}`" :aria-pressed="show[i]" @click="show[i]=!show[i]"><EyeOff v-if="show[i]"/><Eye v-else /></button>
                 </div>
-                <small v-if="!i">Use at least 12 characters.<span class="meter"><i v-for="n in [4,8,12]" :key="n" :class="{ on: length>=n }" /></span></small>
+                <small v-if="!i">At least 12 characters<span class="meter"><i v-for="n in [4,8,12]" :key="n" :class="{ on: length>=n }" /></span></small>
+                <small v-else-if="repeat && repeat===password" class="match"><ShieldCheck />Passwords match</small>
               </template>
               <label for="local">Local setup code</label>
-              <div class="field"><KeyRound /><input id="local" v-model="local" type="password" autocomplete="off" required placeholder="Enter the code from your server" /></div>
-              <small>Read setup-code in the server’s private state directory. Valid for 15 minutes from startup.</small>
-              <div class="note"><ShieldCheck />You can enable two-factor authentication now or later in Security.</div>
+              <div class="field"><KeyRound /><input id="local" v-model="local" type="password" autocomplete="off" required placeholder="Enter your setup code" /></div>
+              <details>
+                <summary>Where do I find my code?</summary>
+                <p>Open the setup-code file in your server’s private state directory. The code expires 15 minutes after startup.</p>
+              </details>
             </template>
             <template v-else>
               <div class="shield"><ShieldCheck /></div>
@@ -211,7 +217,41 @@ small { font-size:11px; justify-content:space-between }
 .shield svg { width:31px; height:31px }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; line-height:1.7 }
 [role=alert] { color:#9b3b20 }
+.registration .scene { padding-block:clamp(20px,4vh,48px) }
+.registration section { width:min(100%,462px); padding:28px 34px 18px; background:linear-gradient(135deg,#ffffffdc,#fffdf6b8); box-shadow:0 24px 70px #50582f1a,inset 0 1px white }
+.registration .progress { margin-bottom:18px; gap:5px }
+.progress b { margin-left:auto; color:#617058; font-size:12px; font-weight:600 }
+.identity { display:flex; align-items:center; gap:18px; margin-bottom:20px }
+.identity h1 { font-size:clamp(26px,3vw,32px); line-height:1.06 }
+.identity em { display:block; color:#597e34 }
+.avatar { position:relative; display:grid; place-items:center; flex:none; width:54px; height:54px; border-radius:50%; background:linear-gradient(145deg,#edf7d6,#cadfa5); color:#456429; font-size:24px; font-weight:650 }
+.avatar svg { width:26px; height:26px }
+.avatar::before,.avatar::after { content:""; position:absolute; border-radius:50% }
+.avatar::before { inset:12px -6px; border:1px solid #72964b88; transform:rotate(-37deg) }
+.avatar::after { width:10px; height:10px; background:#f49240; top:4px; right:1px; border:2px solid #fffdf5 }
+.registration label { font-size:13px; margin:14px 0 6px }
+.registration .field { background:#ffffffcf; border-color:#d8dfce; padding:0 14px; gap:12px; border-radius:14px }
+.registration .field:focus-within { background:white; border-color:#779e49 }
+.registration input { font-size:16px; line-height:22px }
+.registration .field input:focus-visible { outline:none; box-shadow:none }
+.registration details { overflow-wrap:anywhere }
+.registration input::placeholder { color:#737c70; font-size:14px }
+.field button { min-width:44px; min-height:44px; margin-right:-10px }
+.registration small,summary { font-size:12px }
+.match,summary { color:#456927; gap:5px }
+summary { cursor:pointer; margin-top:9px; font-weight:600; padding-block:3px }
+.registration .primary { margin-top:18px; background:linear-gradient(105deg,#ffae59,#f79340); box-shadow:0 6px 16px #d5772426 }
+.registration .primary:hover { filter:brightness(1.04) }
+.registration .back { margin-top:4px }
+@media(max-width:900px) {
+  .registration .scene { grid-template-columns:1fr minmax(370px,1.4fr); padding-inline:4vw; gap:22px }
+}
 @media(max-width:700px) {
+  .registration .scene { gap:16px; padding:20px 14px 28px }
+  .registration section { padding:22px clamp(16px,5vw,26px) 12px }
+  .identity { gap:13px }
+  .identity h1 { font-size:clamp(22px,6.7vw,28px) }
+  .avatar { width:46px; height:46px }
   .scene { display:flex; flex-direction:column; gap:23px; padding:29px 19px 50px }
   .caption { display:none }
   .brand { font-size:22px }
