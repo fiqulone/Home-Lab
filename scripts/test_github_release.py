@@ -44,7 +44,7 @@ class GitHubTest(unittest.TestCase):
 
     def download(self, url, path, limit):
         name = url.rsplit("/", 1)[1]
-        route = "latest/download" if name.startswith("release.json") else "download/v1.10.0"
+        route = "latest/download" if name.startswith("release.json") and not getattr(self, "initial", False) else "download/v1.10.0"
         self.assertEqual(url, f"https://github.com/example/home-labs/releases/{route}/{name}")
         self.requests.append(name)
         self.assertLessEqual((self.assets / name).stat().st_size, limit)
@@ -62,6 +62,16 @@ class GitHubTest(unittest.TestCase):
     def test_metadata_only(self):
         self.get(metadata=True)
         self.assertEqual(self.requests, ["release.json", "release.json.sig"])
+
+    def test_initial_install(self):
+        self.initial = True
+        args = ("example/home-labs", "v0.0.0", self.public, self.output)
+        with self.assertRaises(ValueError):
+            fetch(*args, initial=("v1.10.0", "0" * 64))
+        self.assertFalse(self.output.exists())
+        digest = hashlib.sha256((self.assets / "SHA256SUMS").read_bytes()).hexdigest()
+        fetch(*args, initial=("v1.10.0", digest))
+        self.assertTrue((self.output / "linux-arm64/homelabs").is_file())
 
     def test_modified_binary(self):
         (self.assets / "homelabs-worker-linux-arm64").write_bytes(b"modified")

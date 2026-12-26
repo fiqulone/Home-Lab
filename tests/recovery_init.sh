@@ -56,6 +56,8 @@ test_container(){
     docker rm "$reserved"
     [ "$(su runner -c '/bin/recover ports')" = '[]' ]
     if [ -x /bin/deploy.test ]; then
+        mkdir -p /Panel/HOME/aplikasi
+        chown 1001:1000 /Panel/HOME/aplikasi
         ip link set lo up
         chmod 1777 /tmp
         su runner -c 'HL_GUEST_TEST=deploy /bin/deploy.test -test.run ^TestGuestDeploy$ -test.v'

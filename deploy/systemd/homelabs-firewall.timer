@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconcile Home Labs LAN ports
+
+[Timer]
+OnBootSec=5s
+OnUnitInactiveSec=10s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

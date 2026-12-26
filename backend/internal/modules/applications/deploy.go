@@ -9,6 +9,7 @@ import (
 )
 
 type Operation struct {
+	Confirm  string `json:"confirm,omitempty"`
 	Action   string `json:"action"`
 	Revision string `json:"revision"`
 	Draft    Draft  `json:"draft"`
@@ -42,12 +43,15 @@ type Report struct {
 func ValidName(name string) bool { return appName.MatchString(name) }
 
 func (op Operation) Valid() bool {
+	if op.Action == "purge" && op.Confirm != op.Draft.Name || op.Action != "purge" && op.Confirm != "" {
+		return false
+	}
 	switch op.Action {
 	case "install":
 		if op.Revision != "" {
 			return false
 		}
-	case "redeploy", "rollback", "start", "stop", "restart", "remove":
+	case "redeploy", "rollback", "start", "stop", "restart", "remove", "purge":
 		if len(op.Revision) != 26 {
 			return false
 		}

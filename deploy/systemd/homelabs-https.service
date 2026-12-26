@@ -1,0 +1,16 @@
+[Unit]
+Description=Home Labs private HTTPS
+After=homelabs.service
+Requires=homelabs.service
+
+[Service]
+RuntimeDirectory=homelabs-nginx
+ExecStart=/usr/sbin/nginx -c /etc/homelabs/nginx.conf -g "daemon off;"
+Restart=on-failure
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+InaccessiblePaths=-/var/lib/homelabs -/run/docker.sock
+
+[Install]
+WantedBy=multi-user.target

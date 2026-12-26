@@ -10,6 +10,7 @@ const tab = ref<'inspect'|'logs'>('inspect')
 const busy = ref(false)
 const error = ref('')
 const confirm = ref(false)
+const typed = ref('')
 let version = 0
 
 async function refresh(name = selected.value?.draft.name, view = tab.value) {
@@ -17,6 +18,7 @@ async function refresh(name = selected.value?.draft.name, view = tab.value) {
   busy.value = true
   error.value = ''
   confirm.value = false
+  typed.value = ''
   tab.value = view
   lines.value = []
   try {
@@ -48,10 +50,13 @@ async function refresh(name = selected.value?.draft.name, view = tab.value) {
 async function run(action:Lifecycle) {
   const item = selected.value
   if (!item || busy.value || (action === 'remove' && !confirm.value)) return
+  if (action==='purge' && (!confirm.value || typed.value!==item.draft.name || item.status!=='stopped')) return
+  const confirmation = action==='purge' ? typed.value : undefined
+  typed.value=''
   confirm.value = false
   error.value = ''
   try {
-    await launch(action,item.draft,item.revision)
+    await launch(action,item.draft,item.revision,confirmation)
   } catch {
     error.value = 'Operasi ditolak. Periksa izin kelola dan verifikasi ulang di Security.'
   }
@@ -108,7 +113,12 @@ onUnmounted(() => { version++ })
           <div v-if="confirm">
             <p>Hapus container {{ selected.draft.name }} dan konfigurasi aktif? Direktori data tetap disimpan.</p>
             <button class="danger" @click="run('remove')">Ya, hapus container</button>
-            <button @click="confirm=false">Batal</button>
+            <p>Hapus permanen juga menghapus semua data lokal aplikasi dan jaringan khususnya. Backup dan database eksternal tetap ada. Tindakan ini tidak dapat dibatalkan.</p>
+            <label>Ketik {{ selected.draft.name }} untuk menghapus permanen
+              <input v-model="typed" autocomplete="off" :maxlength="48">
+            </label>
+            <button class="danger" :disabled="typed!==selected.draft.name" @click="run('purge')">Hapus permanen</button>
+            <button @click="confirm=false;typed=''">Batal</button>
           </div>
         </fieldset>
       </article>

@@ -290,4 +290,6 @@ Lingkup lokal: [profil terkelola](backend/internal/modules/database/README.md), 
 
 | 2026-12-27 | 10.04 | `install.sh` eksperimental | Pemeriksaan paket dan instalasi awal panel serta worker system. | Uji aktivasi systemd di VM, proxy TLS dan rollback otomatis masih tertunda. |
 
+| 2026-12-27 | 10.04–05 | Installer dan lifecycle | Opsi HTTPS, APT, tag GitHub, UFW LAN, konfirmasi purge. Docker QEMU memverifikasi penghapusan data dan jaringan; Chromium empat lebar dan 18 tes skrip lulus. | UFW dan GitHub diuji dengan simulasi. Instalasi penuh pada VM systemd belum diuji. |
+
 Tambahkan baris setelah setiap unit pekerjaan. Jangan mengubah status release sebelum bukti tersedia.

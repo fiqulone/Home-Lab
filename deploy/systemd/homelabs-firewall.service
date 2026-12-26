@@ -1,0 +1,11 @@
+[Unit]
+Description=Home Labs approved LAN ports
+After=ufw.service docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/homelabs/app_firewall.py
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+TimeoutStartSec=60

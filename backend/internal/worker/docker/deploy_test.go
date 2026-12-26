@@ -43,6 +43,12 @@ func TestDeployDirectory(t *testing.T) {
 	if b, err := os.ReadFile(file); err != nil || string(b) != "keep" {
 		t.Fatal("data lost")
 	}
+	if purgeScope(dir) != nil {
+		t.Fatal("private data rejected")
+	}
+	if err = os.Symlink(root, filepath.Join(dir, "data", "outside")); err != nil || purgeScope(dir) == nil {
+		t.Fatal("unsafe purge scope")
+	}
 }
 
 func TestDeployProfile(t *testing.T) {
@@ -59,6 +65,14 @@ func TestDeployProfile(t *testing.T) {
 	op := applications.Operation{Action: "install", Draft: d}
 	if !op.Valid() {
 		t.Fatal("profile rejected")
+	}
+	purge := applications.Operation{Action: "purge", Revision: rand.Text(), Draft: d}
+	if purge.Valid() {
+		t.Fatal("missing confirmation")
+	}
+	purge.Confirm = d.Name
+	if !purge.Valid() {
+		t.Fatal("confirmed purge rejected")
 	}
 	args := strings.Join(createArgs(base+"/demo", record{Installed: applications.Installed{Draft: d, Revision: rand.Text()}}), " ")
 	for _, s := range []string{"--user 33:33", "--cap-drop ALL", "no-new-privileges", "--read-only", "--publish 127.0.0.1:18080:8080/tcp", "src=/Panel/HOME/aplikasi/demo/data,dst=/data,readonly", d.Image + "@" + d.Digest} {
@@ -240,6 +254,31 @@ func TestGuestDeploy(t *testing.T) {
 	if _, err = os.Stat(filepath.Join(dir, "active.json")); !os.IsNotExist(err) {
 		t.Fatal("stale manifest")
 	}
+	dir, err = directory(base, "demo")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = command(ctx, "network", "create", "--internal", "--label", "homelabs.app=demo", "hl-demo"); err != nil {
+		t.Fatal(err)
+	}
+	id, err := command(ctx, "create", "--network", "hl-demo", "--label", "homelabs.revision="+old.Revision, image, "/bin/busybox", "true")
+	if err != nil {
+		t.Fatal(err)
+	}
+	old.ID = strings.TrimSpace(string(id))
+	if save(dir, old) != nil || os.WriteFile(filepath.Join(dir, "data", "demo"), []byte("test"), 0600) != nil {
+		t.Fatal("fixture")
+	}
+	if err = purgeStopped(ctx, dir, old); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = os.Stat(dir); !os.IsNotExist(err) {
+		t.Fatal("app data remains")
+	}
+	if _, err = command(ctx, "network", "inspect", "hl-demo"); err == nil {
+		t.Fatal("network remains")
+	}
+	t.Log("permanent removal verified")
 }
 
 func TestFilteredLogs(t *testing.T) {

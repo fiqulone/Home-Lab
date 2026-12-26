@@ -10,7 +10,7 @@ from verify_release import PROGRAMS, verify
 
 
 def stage(root, key, expected, destination):
-    arch = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
+    arch = {"x86_64": "amd64", "aarch64": "arm64", "arm64": "arm64"}.get(platform.machine())
     if not arch:
         raise ValueError("Arsitektur belum didukung")
     if destination.is_symlink() or destination.exists():

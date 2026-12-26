@@ -14,6 +14,16 @@ Profil awal: `docker.io/library/adminer` pada digest katalog yang sesuai arsitek
 
 ## Operasi dan pemulihan
 
+### Akses LAN opsional
+
+Dengan opsi installer `--ufw`, `homelabs-firewall.timer` menjalankan pemeriksaan sekitar setiap 10 detik. Untuk aplikasi yang disetujui, tambahkan `LAN` (IP privat host, misalnya `192.168.1.2`) dan `Source` (misalnya `192.168.1.0/24`) ke entri `deploy.json`. Pilih subnet RFC1918 /16 hingga /32. Gunakan satu pasangan alamat dan port khusus per aplikasi. Siapkan proxy privat yang hanya mendengarkan `LAN:Port` menuju `127.0.0.1:Port`. Jangan gunakan port milik layanan lain. Aturan firewall tidak membuat listener atau sertifikat.
+
+Hanya container yang cocok nama, revisi, digest, pemetaan loopback dan status sehat yang memenuhi syarat. Periksa `ufw status` dan `journalctl -u homelabs-firewall.service`. Komentar `homelabs:NAMA` dikhususkan bagi pengelola ini. Jika container berhenti, dihapus, tidak sehat, atau persetujuan kedaluwarsa, aturan bertanda tersebut dicabut pada pemeriksaan berikutnya. Sebelum menonaktifkan timer, hapus `LAN` dari persetujuan, jalankan `systemctl start homelabs-firewall.service` dan verifikasi penutupan. Aturan manual tetap berlaku dan dapat mempertahankan akses. UFW menyimpan aturan antar-boot; bila timer gagal, periksa manual. Uji di jaringan terisolasi sebelum dipakai.
+
+### Penghapusan
+
+Di Container pilih aplikasi, Stop, lalu Remove. Pilihan pertama mempertahankan data. Untuk menghapus permanen, ketik nama aplikasi dan pilih Hapus permanen. Worker menolak revisi berbeda, symlink, mount terpisah dan jaringan yang tidak sesuai. Operasi menghapus container, volume anonim terkait, jaringan khusus dan direktori lokal aplikasi. Backup, audit, image bersama, database eksternal, grant dan persetujuan operator tetap ada. Jika operasi terputus, periksa Docker dan direktori aplikasi sebelum deploy ulang.
+
 Hanya satu mutasi aktif. Worker memeriksa ulang port, memulai container pengganti dan menunggu health check. `active.json` berubah setelah pemeriksaan lulus. Kegagalan sebelum penyimpanan memicu upaya menghapus pengganti dan memulai kembali container lama jika sebelumnya aktif. Rollback manual memakai konfigurasi sebelumnya yang harus masih disetujui dan ada di katalog. Direktori data tidak dihapus atau dikembalikan ke snapshot. Buat cadangan sebelum perubahan.
 
 Setelah interupsi proses atau listrik, cocokkan `active.json`, ID Docker dan label `homelabs.revision` sebelum mengulangi operasi. Periksa container yang tertinggal, pemetaan port dan status aplikasi lama. Job terputus tidak diulang otomatis. Jangan hapus volume saat rekonsiliasi. `Visit` tersedia bila health check berhasil dan URL operator lolos validasi.

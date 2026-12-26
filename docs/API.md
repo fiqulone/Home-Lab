@@ -93,7 +93,7 @@ Status volume meliputi `missing`, `unmounted`, `mounted`, `readonly`, `blocked`,
 | Containers | GET | `/lab/capsules` | Authorized inventory, filtered/bounded logs. |
 | Containers | GET | `/lab/capsules/{id}` | Authorized inventory, filtered/bounded logs. |
 | Containers | GET | `/lab/capsules/{id}/logs` | Authorized inventory, filtered/bounded logs. |
-| Containers | POST | `/lab/capsules/{id}/actions` | Allowed start/stop/restart/remove with required verification. |
+| Containers | POST | `/lab/capsules/{id}/actions` | start/stop/restart/remove/purge. `purge` memerlukan `confirm` sama dengan nama aplikasi, revisi aktif, container berhenti, izin manage dan verifikasi ulang. Menghapus data lokal aplikasi serta jaringan khusus; backup, database eksternal dan audit tetap disimpan. |
 | Database | GET | `/lab/vaults/connections` | Approved engines and SQLite allowlisted paths; secrets reference. |
 | Database | POST | `/lab/vaults/connections` | Approved engines and SQLite allowlisted paths; secrets reference. |
 | Database | POST | `/lab/vaults/discover` | Approved engines and SQLite allowlisted paths; secrets reference. |

@@ -25,6 +25,7 @@ async function run(){
     let pending
     let target
     let current = true
+    const stopped = {status:'stopped',draft:{name:'demo',image:'adminer',ports:[{host:18080}]},revision:'a'.repeat(26)}
     await page.route('**/*',route=>{
       const url = new URL(route.request().url())
       if(url.origin!==origin)return route.abort()
@@ -34,6 +35,8 @@ async function run(){
       const data = {
         '/lab/access/setup':{required:false},
         '/lab/access/me':{username:'owner',role:'administrator'},
+        '/lab/capsules':[stopped],
+        '/lab/capsules/demo':stopped,
         '/lab/passes':[{id:'one',current,createdAt:new Date().toISOString(),idleAt:new Date().toISOString()}],
         '/lab/controls':{hostname:'lab',version:'v1.9.0',preferences:{alias:'lab',locale:'id-ID',timezone:'UTC',revision:1}},
         '/lab/kits/installed':{items:[],available:true,latest:null}
@@ -61,6 +64,20 @@ async function run(){
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),view)
         }
       }
+      target='/lab/capsules/demo/actions'
+      pending=route=>route.fulfill({status:403,json:{}})
+      await page.goto(origin+'/capsules')
+      await page.getByRole('button',{name:/demo/}).click()
+      await page.getByRole('button',{name:'Remove',exact:true}).click()
+      const purge=page.getByRole('button',{name:'Hapus permanen',exact:true})
+      const typed=page.getByLabel(/Ketik demo/)
+      await typed.fill('other')
+      assert(await purge.isDisabled())
+      await typed.fill('demo')
+      const sent=page.waitForRequest(req=>new URL(req.url()).pathname===target)
+      await purge.click()
+      assert.deepEqual((await sent).postDataJSON(),{action:'purge',draft:stopped.draft,revision:stopped.revision,confirm:'demo'})
+      await page.getByText(/Operasi ditolak/).waitFor()
       target='/lab/archive/snapshots'
       const successful = {id:'a'.repeat(26),source:'notes',repository:'safe',operation:'backup',state:'success',
         started:1600000000,evidence:{localCopy:true,lockedUntil:1602592000}}

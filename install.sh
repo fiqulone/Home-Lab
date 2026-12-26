@@ -1,48 +1,151 @@
 #!/bin/bash
 set -euo pipefail
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export LC_ALL=C
 umask 077
 base=$(cd -- "$(dirname -- "$0")" && pwd -P)
 usage() {
     echo 'Home Labs | Debian 13 / Ubuntu 24.04 | VM baru'
     echo './install.sh --check PAKET KUNCI_PUBLIK SHA256_MANIFEST'
-    echo 'sudo ./install.sh --install PAKET KUNCI_PUBLIK SHA256_MANIFEST'
+    echo 'sudo ./install.sh --install PAKET KUNCI_PUBLIK SHA256_MANIFEST [--https] [--panel-only] [--ufw]'
+    echo 'sudo ./install.sh --github TAG KUNCI_PUBLIK SHA256_MANIFEST [--https] [--panel-only] [--ufw]'
+    echo 'Default: Docker dan Trivy, tanpa Nginx. --https membutuhkan sertifikat lokal yang sudah tersedia.'
 }
 fail() {
     echo "$1" >&2
     exit 1
 }
+repository() {
+    local name=$1 url=$2 hash=$3 source=$4
+    local key=/etc/apt/keyrings/homelabs-$name.asc list=/etc/apt/sources.list.d/homelabs-$name.list
+    [[ ! -e $key && ! -L $key && ! -e $list && ! -L $list ]] || fail "Tinjau sumber APT $name yang sudah ada"
+    curl --proto '=https' --fail --silent --show-error --max-time 30 --max-filesize 65536 "$url" -o "$work/$name.asc"
+    echo "$hash  $work/$name.asc" | sha256sum -c -
+    install -Dm 0644 "$work/$name.asc" "$key"
+    echo "deb [arch=$arch signed-by=$key] $source" > "$list"
+    chmod 0644 "$list"
+}
 if [[ ${1:-} == --help ]]; then usage; exit 0; fi
-if [[ $# != 4 || ( $1 != --check && $1 != --install ) ]]; then usage; exit 2; fi
+if [[ $# -lt 4 || ( $1 != --check && $1 != --install && $1 != --github ) ]]; then usage; exit 2; fi
+case $(uname -m) in
+    x86_64) arch=amd64 ;;
+    aarch64|arm64) arch=arm64 ;;
+    *) fail 'CPU tidak didukung' ;;
+esac
+echo "Home Labs · Linux $arch"
+https=no
+apps=yes
+firewall=no
+for option in "${@:5}"; do
+    case $option in
+        --https) https=yes ;;
+        --panel-only) apps=no ;;
+        --ufw) firewall=yes ;;
+        *) fail "Opsi tidak dikenal: $option" ;;
+    esac
+done
 [[ $4 =~ ^[0-9a-f]{64}$ ]] || fail 'SHA-256 manifest tidak valid'
-if [[ $1 == --install ]]; then
+work=$(mktemp -d /var/tmp/homelabs-install.XXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+credential=/etc/credstore.encrypted/homelabs-totp
+if [[ $1 != --check ]]; then
     [[ $EUID == 0 && -d /run/systemd/system ]] || fail 'Memerlukan root dan systemd aktif'
     source /etc/os-release
     case "$ID:$VERSION_ID" in
         debian:13|ubuntu:24.04) ;;
         *) fail 'Distribusi belum didukung' ;;
     esac
-    for tool in systemd-creds systemd-analyze systemd-sysusers systemd-tmpfiles systemctl runuser curl lsblk flock; do
+    for tool in systemd-creds systemd-analyze systemd-sysusers systemd-tmpfiles systemctl runuser lsblk flock; do
         command -v "$tool" >/dev/null || fail "Diperlukan: $tool"
     done
     exec 9>/run/homelabs-install.lock
     flock -n 9 || fail 'Installer sedang berjalan'
+    for path in "$credential" /var/lib/homelabs /var/lib/homelabs-volumes /etc/systemd/system/homelabs* /usr/local/bin/homelabs* /etc/sysusers.d/homelabs.conf /etc/tmpfiles.d/homelabs-volumes.conf /usr/local/lib/homelabs/app_firewall.py; do
+        [[ ! -e $path && ! -L $path ]] || fail "Instalasi dihentikan, sudah ada: $path"
+    done
+    while read -r type name rest; do
+        if getent passwd "$name" >/dev/null || getent group "$name" >/dev/null; then
+            fail "Akun atau grup sudah ada: $name"
+        fi
+    done < "$base/deploy/systemd/homelabs.conf"
+    if [[ $apps == yes ]]; then
+        for path in /Panel /var/cache/homelabs-trivy /etc/homelabs/docker-empty /etc/homelabs/deploy.json; do
+            [[ ! -e $path && ! -L $path ]] || fail "Periksa jalur aplikasi lama: $path"
+        done
+    fi
+    if [[ -e /etc/homelabs || -L /etc/homelabs ]]; then
+        [[ ! -L /etc/homelabs && $(stat -c %u:%a /etc/homelabs) == 0:755 ]] || fail 'Periksa /etc/homelabs (root 0755)'
+    fi
+    if [[ $https == yes ]]; then
+        [[ -s /etc/homelabs/tls/fullchain.pem && -s /etc/homelabs/tls/privkey.pem ]] || fail 'Siapkan sertifikat dan kunci lokal terlebih dahulu'
+        [[ $(stat -c %u:%a /etc/homelabs/tls/privkey.pem) == 0:600 ]] || fail 'Izin kunci TLS harus root:0600'
+        [[ ! -e /etc/homelabs/proxy.conf && ! -e /etc/homelabs/nginx.conf ]] || fail 'Konfigurasi HTTPS sudah ada'
+    fi
+    packages=()
+    for pkg in ca-certificates curl openssl python3 udev; do
+        if [[ $(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true) != 'install ok installed' ]]; then packages+=("$pkg"); fi
+    done
+    if [[ $firewall == yes ]]; then
+        [[ $apps == yes ]] || fail '--ufw memerlukan profil aplikasi'
+        ufw status | grep -q '^Status: active' || fail 'Aktifkan UFW terlebih dahulu dengan akses SSH yang aman'
+    fi
+    if (( ${#packages[@]} )); then
+        echo "Paket yang belum tersedia: ${packages[*]}"
+        apt-get update
+        apt-get -y --no-remove --no-install-recommends install "${packages[@]}"
+    fi
 fi
-work=$(mktemp -d /var/tmp/homelabs-install.XXXXXXXX)
-trap 'rm -rf -- "$work"' EXIT
 image=$work/image
-python3 -Es "$base/scripts/prepare_install.py" "$2" "$3" "$4" "$image"
+package=$2
+if [[ $1 == --github ]]; then
+    package=$work/package
+    chmod 0711 "$work"
+    install -d -o nobody -m 0700 "$work/fetch"
+    install -m 0644 "$3" "$work/public.pem"
+    install -m 0644 "$base"/scripts/{initial_release,github_release,verify_release}.py "$work/"
+    runuser -u nobody -- python3 -Es "$work/initial_release.py" "$2" "$work/public.pem" "$4" "$work/fetch/package"
+    chmod 0700 "$work"
+    [[ -d $work/fetch/package && ! -L $work/fetch/package ]] || fail 'Unduhan tidak valid'
+    mv "$work/fetch/package" "$package"
+    chown root:root "$package"
+fi
+python3 -Es "$base/scripts/prepare_install.py" "$package" "$3" "$4" "$image"
 echo 'Paket terverifikasi. Tiga binary dan konfigurasi dasar siap.'
 if [[ $1 == --check ]]; then exit 0; fi
-credential=/etc/credstore.encrypted/homelabs-totp
-for path in "$credential" /var/lib/homelabs /var/lib/homelabs-volumes /etc/systemd/system/homelabs* /usr/local/bin/homelabs* /etc/sysusers.d/homelabs.conf /etc/tmpfiles.d/homelabs-volumes.conf; do
-    [[ ! -e $path && ! -L $path ]] || fail "Instalasi dihentikan, sudah ada: $path"
-done
-while read -r type name rest; do
-    if getent passwd "$name" >/dev/null || getent group "$name" >/dev/null; then
-        fail "Akun atau grup sudah ada: $name"
+umask 022
+packages=()
+if [[ $apps == yes ]]; then
+    if ! command -v dockerd >/dev/null && ! command -v docker >/dev/null; then
+        if ! apt-cache show docker-ce >/dev/null 2>&1; then
+            repository docker "https://download.docker.com/linux/$ID/gpg" 1500c1f56fa9e26b9b8f42452a553675796ade0807cdce11975eb98170b3a570 "https://download.docker.com/linux/$ID $VERSION_CODENAME stable"
+        fi
+        packages+=(docker-ce docker-ce-cli containerd.io)
+    elif ! command -v dockerd >/dev/null || ! command -v docker >/dev/null; then
+        fail 'Docker terpasang sebagian. Periksa daemon dan CLI sebelum melanjutkan.'
     fi
-done < "$image/etc/sysusers.d/homelabs.conf"
+    if [[ ! -x /usr/bin/trivy ]]; then
+        if ! apt-cache show trivy >/dev/null 2>&1; then
+            repository trivy https://aquasecurity.github.io/trivy-repo/deb/public.key 067f4782e5f2a736710c5256a9695c3ccb4731727a6118da8d8f532be97ecb39 'https://aquasecurity.github.io/trivy-repo/deb generic main'
+        fi
+        packages+=(trivy)
+    fi
+fi
+if [[ $https == yes && ! -x /usr/sbin/nginx ]]; then
+    [[ ! -e /etc/nginx && ! -L /etc/nginx ]] || fail 'Tinjau konfigurasi Nginx yang sudah ada'
+    systemctl mask nginx.service
+    packages+=(nginx)
+fi
+if (( ${#packages[@]} )); then
+    apt-get update
+    apt-get -y --no-remove --no-install-recommends install "${packages[@]}"
+fi
+if [[ $apps == yes ]]; then
+    systemctl is-active --quiet docker.service || systemctl start docker.service
+    engine=$(docker -H unix:///run/docker.sock version --format '{{.Server.Version}}')
+    [[ ${engine%%.*} =~ ^[0-9]+$ && ${engine%%.*} -ge 28 ]] || fail 'Docker Engine minimal 28 diperlukan'
+    /usr/bin/trivy --version
+fi
+umask 077
 openssl rand 32 | systemd-creds encrypt --name=homelabs-totp - "$work/encrypted"
 umask 022
 trap 'echo "Instalasi belum selesai. Periksa layanan dan berkas sebelum pemulihan. Kunci dan data dipertahankan." >&2' ERR
@@ -53,10 +156,38 @@ while IFS= read -r -d '' file; do
 done < <(find "$image/etc" -type f -print0)
 systemd-sysusers /etc/sysusers.d/homelabs.conf
 systemd-tmpfiles --create /etc/tmpfiles.d/homelabs-volumes.conf
+if [[ $apps == yes ]]; then
+    install -d -m 0755 /Panel /Panel/HOME /etc/homelabs /etc/homelabs/docker-empty
+    install -d -o homelabs-deploy -g homelabs-deploy -m 0700 /Panel/HOME/aplikasi /var/cache/homelabs-trivy
+    echo '[]' > "$work/deploy.json"
+    install -m 0640 -g homelabs-deploy "$work/deploy.json" /etc/homelabs/deploy.json
+    install -m 0644 "$base"/deploy/systemd/homelabs-{deploy,ports}{.socket,@.service} /etc/systemd/system/
+fi
+if [[ $https == yes ]]; then
+    install -m 0644 "$base/deploy/systemd/homelabs-https.service" /etc/systemd/system/
+    install -m 0644 "$base/deploy/reverse-proxy/homelabs.conf" /etc/homelabs/proxy.conf
+    install -m 0644 "$base/deploy/reverse-proxy/standalone.conf" /etc/homelabs/nginx.conf
+    install -d -m 0755 /run/homelabs-nginx
+    nginx -t -c /etc/homelabs/nginx.conf
+fi
+if [[ $firewall == yes ]]; then
+    install -Dm 0644 "$base/scripts/app_firewall.py" /usr/local/lib/homelabs/app_firewall.py
+    install -m 0644 "$base"/deploy/systemd/homelabs-firewall.{service,timer} /etc/systemd/system/
+fi
 systemctl daemon-reload
 systemd-analyze verify homelabs.service homelabs-worker@system.service
 systemctl start homelabs-worker@system.service homelabs.service
 runuser -u homelabs -- curl -fsS --retry 5 --retry-connrefused --max-time 5 --unix-socket /var/lib/homelabs/health.sock http://localhost/lab/bench/health
 systemctl is-active --quiet homelabs-worker@system.service
 systemctl enable homelabs-worker@system.service homelabs.service
-echo 'Panel lokal aktif. Siapkan Nginx privat dan TLS sesuai deploy/reverse-proxy/README.md sebelum membuka Welcome.'
+if [[ $apps == yes ]]; then
+    systemctl enable --now homelabs-ports.socket homelabs-deploy.socket
+    echo 'Siapkan database Trivy, persetujuan image dan grant sesuai deploy/systemd/DEPLOY.md.'
+fi
+if [[ $firewall == yes ]]; then systemctl enable --now homelabs-firewall.timer; fi
+if [[ $https == yes ]]; then
+    systemctl enable --now homelabs-https.service
+    echo 'Panel privat: https://homelabs.home.arpa:8443/access'
+else
+    echo 'Backend lokal aktif. Login membutuhkan proxy HTTPS tepercaya. Lihat deploy/reverse-proxy/README.md.'
+fi

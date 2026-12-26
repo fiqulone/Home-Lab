@@ -4,7 +4,7 @@ import type { Draft } from './catalog'
 
 export type Installed = { draft: Draft; revision: string; previous?: Draft; status: string; url?: string }
 type Job = { id: string; state: string; progress: number; sequence: number }
-export type Lifecycle = 'start' | 'stop' | 'restart' | 'remove'
+export type Lifecycle = 'start' | 'stop' | 'restart' | 'remove' | 'purge'
 type Action = 'install' | 'redeploy' | 'rollback' | Lifecycle
 type Runtime = { state:string; started:string; restarts:number; cpu:string; memory:string; network:string; pids:string }
 export type Container = Installed & { runtime?:Runtime }
@@ -92,14 +92,14 @@ export async function refreshInstalled() {
   }
 }
 
-export async function launch(action:Action,draft:Draft,version?:string) {
+export async function launch(action:Action,draft:Draft,version?:string,confirm?:string) {
   if (pending.value || active(current.value)) throw new Error('Tunggu operasi aktif selesai.')
   const epoch = generation
   pending.value = true
   const path = action === 'install' ? 'build/runs' : action === 'redeploy' || action === 'rollback'
     ? `kits/${draft.name}/redeploy` : `capsules/${draft.name}/actions`
   try {
-    const job = await request<Job>(path,'POST',{action,draft,revision:version})
+    const job = await request<Job>(path,'POST',{action,draft,revision:version,confirm})
     if (epoch !== generation) return
     revision++
     expanded.value = true

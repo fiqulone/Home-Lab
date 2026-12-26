@@ -85,7 +85,7 @@ def announcement(root, key, current):
     return release
 
 
-def fetch(repository, current, key, destination, metadata_only=False):
+def fetch(repository, current, key, destination, metadata_only=False, *, initial=None):
     if not REPOSITORY.fullmatch(repository):
         raise ValueError("Repositori harus OWNER/REPO")
     version(current)
@@ -95,9 +95,15 @@ def fetch(repository, current, key, destination, metadata_only=False):
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
         root = Path(folder) / "release"
         root.mkdir(mode=0o700)
+        source = "latest/download"
+        if initial:
+            version(initial[0])
+            source = f"download/{initial[0]}"
         for name, limit in (("release.json", 8192), ("release.json.sig", 64)):
-            download(f"{base}/latest/download/{name}", root / name, limit)
+            download(f"{base}/{source}/{name}", root / name, limit)
         release = announcement(root, key, current)
+        if initial and (release["version"], release["manifestSHA256"]) != initial:
+            raise ValueError("Tag atau manifest belum disetujui")
         if not metadata_only:
             tagged = f"{base}/download/{release['version']}"
             manifest = root / "SHA256SUMS"

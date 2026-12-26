@@ -125,7 +125,7 @@ func serveDeploy(w http.ResponseWriter, r *http.Request, s *sessions.Service, q 
 	if !decode(w, r, &op) {
 		return
 	}
-	match := route == "install" && op.Action == "install" || route == "redeploy" && (op.Action == "redeploy" || op.Action == "rollback") || route == "actions" && (op.Action == "start" || op.Action == "stop" || op.Action == "restart" || op.Action == "remove")
+	match := route == "install" && op.Action == "install" || route == "redeploy" && (op.Action == "redeploy" || op.Action == "rollback") || route == "actions" && (op.Action == "start" || op.Action == "stop" || op.Action == "restart" || op.Action == "remove" || op.Action == "purge")
 	if !match || !op.Valid() || route != "install" && strings.Split(r.URL.Path, "/")[3] != op.Draft.Name {
 		failure(w, 422, "INVALID_INPUT", "Profil aplikasi tidak valid")
 		return

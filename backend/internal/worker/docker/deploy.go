@@ -238,7 +238,7 @@ func deploy(ctx context.Context, op applications.Operation, step func(int) error
 		return denied
 	}
 	d := op.Draft
-	if op.Action != "stop" && op.Action != "remove" && !approved(d) {
+	if op.Action != "stop" && op.Action != "remove" && op.Action != "purge" && !approved(d) {
 		return denied
 	}
 	if op.Action != "install" && privateDir(filepath.Join(base, d.Name), os.Geteuid()) != nil {
@@ -270,9 +270,12 @@ func deploy(ctx context.Context, op applications.Operation, step func(int) error
 		return err
 	}
 	switch op.Action {
-	case "remove":
+	case "remove", "purge":
 		if prior != "stopped" || !reflect.DeepEqual(old.Draft, d) {
 			return denied
+		}
+		if op.Action == "purge" {
+			return purgeStopped(ctx, dir, old)
 		}
 		return removeStopped(ctx, dir, old)
 	case "start", "restart", "stop":

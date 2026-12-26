@@ -39,14 +39,21 @@ Berhenti bila verifikasi gagal. Hanya tiga binary per arsitektur yang tercakup. 
 
 ## Instalasi awal
 
-`install.sh` eksperimental untuk VM baru Debian 13 atau Ubuntu 24.04 dengan systemd aktif. Buat snapshot VM dahulu. Gunakan checkout yang ditinjau dan paket, hash serta kunci publik yang berada di bawah kendali administrator, tanpa akses tulis pengguna lain. Python 3.11+, OpenSSL 3 dan utilitas sistem harus sudah terpasang.
+`install.sh` eksperimental untuk VM baru Debian 13 atau Ubuntu 24.04 dengan systemd aktif. Buat snapshot VM dahulu. Gunakan checkout yang ditinjau dan paket, hash serta kunci publik yang berada di bawah kendali administrator, tanpa akses tulis pengguna lain. `--check` memerlukan Python 3.11+ dan OpenSSL 3.
 
 ```sh
 ./install.sh --check "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256"
 sudo ./install.sh --install "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256"
 ```
 
-`--check` hanya memverifikasi paket dan menyiapkan pohon sementara. `--install` menjalankan langkah dasar 1–2, membuat kunci TOTP terenkripsi, memulai panel dan worker system lalu mengaktifkan keduanya saat boot setelah uji health. Lanjutkan langkah 3–4 secara manual. Jika gagal setelah penyalinan, instalasi bisa parsial; pulihkan snapshot VM. Pengujian layanan penuh masih tertunda.
+`--check` hanya memverifikasi paket dan menyiapkan pohon sementara. `--install` membuat kunci TOTP terenkripsi, memulai panel dan worker system lalu mengaktifkan keduanya saat boot setelah uji health. Untuk GitHub gunakan `sudo ./install.sh --github "$TAG" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256"` setelah [rilis stabil disetujui](GITHUB-RELEASES.md). Pengunduh non-root memverifikasi tag, metadata, manifest dan seluruh enam binary. Installer memilih tiga binary sesuai CPU. Instalasi bisa parsial bila gagal; pulihkan snapshot VM. Aktivasi penuh belum diuji di host baru.
+
+Kedua mode pemasangan memeriksa paket APT dasar dan melewati yang sudah tersedia. Profil standar menyiapkan Docker CE, Trivy dan socket deployment. Installer dapat menambahkan repositori APT vendor dengan kunci yang hash-nya dipatok; rotasi kunci perlu ditinjau. Docker parsial atau lebih lama dari versi 28 harus ditangani manual. Daftar persetujuan awal kosong. Siapkan database Trivy, grant dan persetujuan operator sesuai [profil aplikasi](../deploy/systemd/DEPLOY.md).
+
+- `--panel-only` melewati Docker, Trivy dan socket aplikasi.
+- Tanpa `--https`, Nginx dan sertifikat dilewati. Backend lokal saja tidak menyediakan login HTTP. Gunakan proxy tepercaya untuk cookie Secure.
+- `--https` mengaktifkan instance Nginx khusus di loopback dengan [sertifikat lokal](../deploy/reverse-proxy/README.md) yang sudah tersedia. Jika Nginx belum terpasang, unit bawaan `nginx.service` dimask sebelum instalasi agar situs default tidak membuka port 80. Instance khusus memakai `homelabs-https.service`. Nginx yang sudah terpasang tidak dimask.
+- `--ufw` mengaktifkan sinkronisasi aturan LAN untuk aplikasi yang disetujui. Memerlukan UFW aktif dan profil aplikasi. Jangan mengaktifkan UFW dari jarak jauh sebelum memastikan akses administrasi.
 
 Untuk menyiapkan berkas di direktori baru, jalankan sebagai non-root dari checkout tepercaya: `python3 scripts/prepare_install.py "$STAGE" "$TRUSTED_PUBLIC_KEY" "$APPROVED_MANIFEST_SHA256" "$IMAGE"`. Gunakan induk privat dengan satu penulis. Tinjau tiga binary dan enam konfigurasi systemd. Tanda tangan manifest hanya mencakup binary. Konfigurasi berasal dari checkout dan perlu ditinjau terpisah. Jangan menyalin seluruh pohon ke `/`. Untuk instalasi manual ikuti langkah berikut.
 
