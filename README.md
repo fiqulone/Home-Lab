@@ -1,5 +1,7 @@
 # Home Labs
 
+**Installer interaktif untuk VM uji:** `sudo ./install.sh` dari checkout yang sudah ditinjau. Pilih paket lokal bertanda tangan atau tag GitHub, masukkan kunci publik dan hash manifest tepercaya, lalu pilih Docker, UFW dan HTTPS. Belum ada rilis stabil resmi. [Panduan](docs/RELEASE.md#instalasi-awal) · [Hasil uji](docs/evidence/installer/README.md).
+
 **Kandidat uji lokal P10 RC1:** [paket Linux AMD64 dan ARM64](dist/homelabs-p10-rc1.tar) · [System Update dan hasil pengujian](docs/evidence/p10/README.md) · [panduan operasi](docs/RELEASE.md). Paket belum ditandatangani atau disetujui untuk produksi. `dist/homelabs-linux.tar` adalah paket lama.
 
 **v1 · baseline desain 19 · 26 Desember 2026**

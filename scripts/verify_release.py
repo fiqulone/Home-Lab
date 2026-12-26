@@ -8,16 +8,27 @@ PROGRAMS = ("homelabs", "homelabs-worker", "homelabs-recovery")
 ARCHES = ("amd64", "arm64")
 
 
+def authenticate(key, path):
+    signature = path.with_name(path.name + ".sig")
+    if signature.is_symlink() or not signature.is_file() or signature.stat().st_size != 64:
+        raise ValueError("Tanda tangan tidak valid")
+    public = subprocess.check_output(["openssl", "pkey", "-pubin", "-in", key, "-pubout", "-outform", "DER"],
+                                     stderr=subprocess.DEVNULL, timeout=10)
+    if len(public) != 44 or not public.startswith(bytes.fromhex("302a300506032b6570032100")):
+        raise ValueError("Kunci publik harus Ed25519")
+    subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", key,
+                    "-rawin", "-in", path, "-sigfile", signature], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+
+
 def verify(root, public_key, expected):
     manifest = root / "SHA256SUMS"
-    signature = root / "SHA256SUMS.sig"
-    if manifest.is_symlink() or signature.is_symlink() or manifest.stat().st_size > 4096:
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 4096:
         raise ValueError("Manifest tidak valid")
     raw = manifest.read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError("Manifest berbeda dari rilis yang disetujui")
-    subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", public_key,
-                    "-rawin", "-in", manifest, "-sigfile", signature], check=True)
+    authenticate(public_key, manifest)
     lines = []
     for arch in ARCHES:
         directory = root / f"linux-{arch}"

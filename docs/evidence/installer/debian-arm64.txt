@@ -1,0 +1,14 @@
+[   68.271926] bash[515]: Guest: debian 13 aarch64
+[   68.545404] bash[525]: Home Labs · Linux arm64
+[   87.645094] bash[629]: {"data":{"status":"ok"}}
+[   94.442660] bash[515]: Verified installed binaries: arm64
+[   94.473246] bash[515]: Publisher key verified
+[   95.230716] bash[688]: Home Labs · Linux arm64
+[   95.290657] bash[688]: Instalasi dihentikan, sudah ada: /etc/credstore.encrypted/homelabs-totp
+[   95.361917] bash[695]: /etc/credstore.encrypted/homelabs-totp: OK
+[   97.008855] bash[711]: {"data":{"status":"ok"}}
+[   97.078016] bash[515]: INSTALL_TEST_PASSED
+[   45.939981] bash[522]: Guest: debian 13 aarch64
+[   46.121777] bash[531]: /etc/credstore.encrypted/homelabs-totp: OK
+[   47.375522] bash[537]: {"data":{"status":"ok"}}
+[   47.463234] bash[522]: REBOOT_TEST_PASSED

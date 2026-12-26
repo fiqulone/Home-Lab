@@ -6,6 +6,7 @@ umask 077
 base=$(cd -- "$(dirname -- "$0")" && pwd -P)
 usage() {
     echo 'Home Labs | Debian 13 / Ubuntu 24.04 | VM baru'
+    echo 'sudo ./install.sh                       Panduan interaktif'
     echo './install.sh --check PAKET KUNCI_PUBLIK SHA256_MANIFEST'
     echo 'sudo ./install.sh --install PAKET KUNCI_PUBLIK SHA256_MANIFEST [--https] [--panel-only] [--ufw]'
     echo 'sudo ./install.sh --github TAG KUNCI_PUBLIK SHA256_MANIFEST [--https] [--panel-only] [--ufw]'
@@ -26,6 +27,39 @@ repository() {
     chmod 0644 "$list"
 }
 if [[ ${1:-} == --help ]]; then usage; exit 0; fi
+if [[ $# == 0 ]]; then
+    [[ -t 0 ]] || fail 'Gunakan terminal interaktif atau parameter --install / --github'
+    [[ $EUID == 0 ]] || fail 'Jalankan sudo ./install.sh pada VM baru'
+    echo 'Home Labs · Instalasi awal'
+    echo '1. Paket lokal bertanda tangan'
+    echo '2. GitHub Releases · fiqulone/Home-Lab'
+    read -r -p 'Sumber [1/2]: ' choice
+    case "$choice" in
+        1) mode=--install; read -r -p 'Direktori paket: ' source_path ;;
+        2) mode=--github; read -r -p 'Tag stabil yang disetujui (vX.Y.Z): ' source_path ;;
+        *) fail 'Pilihan sumber tidak valid' ;;
+    esac
+    read -r -p 'Lokasi kunci publik penerbit (PEM): ' publisher
+    read -r -p 'SHA-256 manifest yang disetujui: ' approved
+    [[ -f $publisher && ! -L $publisher ]] || fail 'Kunci publik tidak ditemukan'
+    flags=()
+    read -r -p 'Pasang dukungan aplikasi Docker dan Trivy? [y/N] ' answer
+    if [[ $answer == [yY] ]]; then
+        read -r -p 'Kelola port LAN melalui UFW aktif? [y/N] ' answer
+        if [[ $answer == [yY] ]]; then flags+=(--ufw); fi
+    else
+        flags+=(--panel-only)
+    fi
+    echo 'Login browser memerlukan proxy HTTPS. Opsi ini memakai sertifikat lokal yang sudah disiapkan.'
+    read -r -p 'Pasang proxy Nginx HTTPS privat? [y/N] ' answer
+    if [[ $answer == [yY] ]]; then flags+=(--https); fi
+    set -- "$mode" "$source_path" "$publisher" "$approved" "${flags[@]}"
+    printf 'Rencana: %q ' "$0"
+    printf '%q ' "$@"
+    echo
+    read -r -p 'Ketik INSTALL untuk menerapkan perubahan: ' answer
+    [[ $answer == INSTALL ]] || fail 'Instalasi dibatalkan'
+fi
 if [[ $# -lt 4 || ( $1 != --check && $1 != --install && $1 != --github ) ]]; then usage; exit 2; fi
 case $(uname -m) in
     x86_64) arch=amd64 ;;
@@ -45,6 +79,12 @@ for option in "${@:5}"; do
     esac
 done
 [[ $4 =~ ^[0-9a-f]{64}$ ]] || fail 'SHA-256 manifest tidak valid'
+if [[ $1 == --github ]]; then
+    [[ $2 =~ ^v(0|[1-9][0-9]{0,5})(\.(0|[1-9][0-9]{0,5})){2}$ ]] || fail 'Tag rilis tidak valid'
+else
+    [[ -d $2 && ! -L $2 ]] || fail 'Direktori paket tidak valid'
+fi
+[[ -f $3 && ! -L $3 ]] || fail 'Kunci publik tidak ditemukan'
 work=$(mktemp -d /var/tmp/homelabs-install.XXXXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 credential=/etc/credstore.encrypted/homelabs-totp
@@ -76,6 +116,7 @@ if [[ $1 != --check ]]; then
     if [[ -e /etc/homelabs || -L /etc/homelabs ]]; then
         [[ ! -L /etc/homelabs && $(stat -c %u:%a /etc/homelabs) == 0:755 ]] || fail 'Periksa /etc/homelabs (root 0755)'
     fi
+    [[ ! -e /etc/homelabs/releases && ! -L /etc/homelabs/releases ]] || fail 'Direktori rilis sudah ada'
     if [[ $https == yes ]]; then
         [[ -s /etc/homelabs/tls/fullchain.pem && -s /etc/homelabs/tls/privkey.pem ]] || fail 'Siapkan sertifikat dan kunci lokal terlebih dahulu'
         [[ $(stat -c %u:%a /etc/homelabs/tls/privkey.pem) == 0:600 ]] || fail 'Izin kunci TLS harus root:0600'
@@ -97,11 +138,12 @@ if [[ $1 != --check ]]; then
 fi
 image=$work/image
 package=$2
+openssl pkey -pubin -in "$3" -pubout -out "$work/publisher.pem"
 if [[ $1 == --github ]]; then
     package=$work/package
     chmod 0711 "$work"
     install -d -o nobody -m 0700 "$work/fetch"
-    install -m 0644 "$3" "$work/public.pem"
+    install -m 0644 "$work/publisher.pem" "$work/public.pem"
     install -m 0644 "$base"/scripts/{initial_release,github_release,verify_release}.py "$work/"
     runuser -u nobody -- python3 -Es "$work/initial_release.py" "$2" "$work/public.pem" "$4" "$work/fetch/package"
     chmod 0700 "$work"
@@ -109,7 +151,7 @@ if [[ $1 == --github ]]; then
     mv "$work/fetch/package" "$package"
     chown root:root "$package"
 fi
-python3 -Es "$base/scripts/prepare_install.py" "$package" "$3" "$4" "$image"
+python3 -Es "$base/scripts/prepare_install.py" "$package" "$work/publisher.pem" "$4" "$image"
 echo 'Paket terverifikasi. Tiga binary dan konfigurasi dasar siap.'
 if [[ $1 == --check ]]; then exit 0; fi
 umask 022
@@ -130,14 +172,27 @@ if [[ $apps == yes ]]; then
         packages+=(trivy)
     fi
 fi
+new_nginx=no
 if [[ $https == yes && ! -x /usr/sbin/nginx ]]; then
     [[ ! -e /etc/nginx && ! -L /etc/nginx ]] || fail 'Tinjau konfigurasi Nginx yang sudah ada'
-    systemctl mask nginx.service
+    [[ ! -e /etc/systemd/system/nginx.service.d && ! -L /etc/systemd/system/nginx.service.d ]] || fail 'Tinjau drop-in Nginx yang sudah ada'
+    [[ ! -e /etc/systemd/system/nginx.service && ! -L /etc/systemd/system/nginx.service ]] || fail 'Tinjau unit Nginx yang sudah ada'
+    install -d /etc/systemd/system/nginx.service.d
+    printf '[Unit]\nConditionPathExists=!/\n' >/etc/systemd/system/nginx.service.d/installation.conf
+    systemctl daemon-reload
+    new_nginx=yes
     packages+=(nginx)
 fi
 if (( ${#packages[@]} )); then
     apt-get update
     apt-get -y --no-remove --no-install-recommends install "${packages[@]}"
+fi
+if [[ $new_nginx == yes ]]; then
+    systemctl disable nginx.service
+    systemctl mask nginx.service
+    rm /etc/systemd/system/nginx.service.d/installation.conf
+    rmdir /etc/systemd/system/nginx.service.d
+    systemctl daemon-reload
 fi
 if [[ $apps == yes ]]; then
     systemctl is-active --quiet docker.service || systemctl start docker.service
@@ -150,6 +205,7 @@ openssl rand 32 | systemd-creds encrypt --name=homelabs-totp - "$work/encrypted"
 umask 022
 trap 'echo "Instalasi belum selesai. Periksa layanan dan berkas sebelum pemulihan. Kunci dan data dipertahankan." >&2' ERR
 install -Dm 0600 "$work/encrypted" "$credential"
+install -Dm 0644 "$work/publisher.pem" /etc/homelabs/releases/publisher.pem
 install -Dm 0755 -t /usr/local/bin "$image"/usr/local/bin/*
 while IFS= read -r -d '' file; do
     install -Dm 0644 "$file" "${file#"$image"}"

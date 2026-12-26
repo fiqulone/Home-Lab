@@ -51,6 +51,12 @@ Argumen tambahan memilih subset sesuai urutan tetap. Jalankan `start` sebelum `r
 
 #### Installer Debian 13
 
+Untuk Ubuntu 24.04 gunakan `noble`, mirror Ubuntu dan keyring arsip Ubuntu tepercaya pada langkah debootstrap. Kedua profil AMD64 memakai kernel host uji. Profil lengkap menjalankan wizard lewat terminal semu, memeriksa port 80 dan memakai container lokal tanpa hak istimewa. Hasil inspect Docker dipakai untuk nama, label, port dan health. Hanya referensi image diganti di memori setelah memastikan image uji asli ditolak.
+
+Untuk Debian ARM64, gunakan partisi root ext4 tersendiri dari image Debian 13 nocloud ARM64 yang checksum-nya telah diperiksa, beserta kernel dan initrd dari `/boot` image tersebut. Jalankan `python3 tests/installer_vm.py "$EXT4" "$STAGE" "$PUBLIC" "$INITRD" --arm-kernel "$KERNEL"`. Memerlukan `debugfs`, `tar` dan `qemu-system-aarch64` atau variabel `ARM_QEMU`. Uji memodifikasi salinan sementara, mematikan wizard firstboot guest dan memakai profil panel tanpa jaringan.
+
+Latihan rollback: `PYTHONPATH=scripts python3 tests/update_trial.py "$OLD" "$NEW"` sebagai akun uji non-root dengan dua direktori kandidat berbeda. Pengujian membuat tanda tangan sementara, menjalankan kandidat, memicu kegagalan dan memeriksa tiga hash serta isi database saat pemulihan.
+
 Gunakan mesin uji Linux AMD64 dengan QEMU, `debootstrap`, `mkfs.ext4`, kernel dan initrd generik yang mendukung virtio-blk/ext4. Jangan gunakan initrd berisi kunci atau konfigurasi rahasia. Jalankan sebagai root di mesin uji dengan setidaknya 10 GiB ruang sementara. `STAGE` berisi paket lengkap bertanda tangan uji dan `PUBLIC` kunci publiknya. Kunci privat tidak disalin.
 
 ```sh

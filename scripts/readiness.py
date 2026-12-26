@@ -27,7 +27,8 @@ def present(path, private=False):
 def inspect():
     checks = {unit: active(unit) for unit in (
         "homelabs.service", "homelabs-worker@system.service", "homelabs-worker@database.service",
-        "homelabs-worker@backup.service", "docker.service", "nginx.service")}
+        "homelabs-worker@backup.service", "docker.service")}
+    checks["proxy_service"] = active("homelabs-https.service") or active("nginx.service")
     checks["archive_mount"] = os.path.ismount("/mnt/homelabs-archive")
     checks["media_marker"] = checks["archive_mount"] and present("/mnt/homelabs-archive/media-id")
     checks["encrypted_archive_credential"] = present("/etc/credstore.encrypted/homelabs-archive", True)

@@ -38,7 +38,7 @@ def desired(rules, containers, now):
         name, _, port, _ = rule
         for item in containers:
             revision = item["Config"]["Labels"].get("homelabs.revision", "")
-            if not re.fullmatch("[a-z2-7]{26}", revision) or item["Name"] != f"/hl-{name}-{revision}":
+            if not re.fullmatch("[A-Z2-7]{26}", revision) or item["Name"] != f"/hl-{name}-{revision}":
                 continue
             if item["Config"]["Image"] != "docker.io/library/adminer@" + app["Digest"]:
                 continue

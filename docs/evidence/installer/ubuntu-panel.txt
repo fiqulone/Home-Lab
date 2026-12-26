@@ -1,0 +1,12 @@
+[    3.081756] bash[328]: Guest: ubuntu 24.04 x86_64
+[    7.622772] bash[439]: {"data":{"status":"ok"}}
+[    8.363654] bash[328]: Verified installed binaries: amd64
+[    8.365406] bash[328]: Publisher key verified
+[    8.399298] bash[495]: Instalasi dihentikan, sudah ada: /etc/credstore.encrypted/homelabs-totp
+[    8.403026] bash[502]: /etc/credstore.encrypted/homelabs-totp: OK
+[    8.578615] bash[513]: {"data":{"status":"ok"}}
+[    8.584792] bash[328]: INSTALL_TEST_PASSED
+[    3.903985] bash[337]: Guest: ubuntu 24.04 x86_64
+[    3.919170] bash[350]: /etc/credstore.encrypted/homelabs-totp: OK
+[    4.020126] bash[360]: {"data":{"status":"ok"}}
+[    4.024446] bash[337]: REBOOT_TEST_PASSED

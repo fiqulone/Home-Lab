@@ -296,4 +296,6 @@ Lingkup lokal: [profil terkelola](backend/internal/modules/database/README.md), 
 
 | 2026-12-27 | 10.04 | [Boot kedua dan akses LAN](docs/evidence/installer/README.md#boot-kedua-dan-akses-lan) | Dua VM Debian 13 AMD64 lulus boot ulang. UFW mengizinkan klien dari subnet yang disetujui dan menutup akses setelah aturan dicabut. Aturan manual bertahan. | Layanan HTTP dan target aturan dari fixture. |
 
+| 2026-12-27 | 10.04–06 | [Installer interaktif dan pemulihan](docs/evidence/installer/README.md) | Debian dan Ubuntu AMD64 profil lengkap, Debian ARM64 emulasi panel, perbaikan revisi firewall dan latihan rollback dua kandidat lulus. | Belum ada rilis resmi, MFA untuk pembaruan layanan aktif, atau verifikasi host tujuan. |
+
 Tambahkan baris setelah setiap unit pekerjaan. Jangan mengubah status release sebelum bukti tersedia.

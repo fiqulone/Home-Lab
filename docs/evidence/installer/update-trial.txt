@@ -1,0 +1,8 @@
+packages_verified
+snapshot_verified
+candidate_started
+candidate_verified
+snapshot_verified
+candidate_started
+rollback_verified
+PASS: three binaries restored, snapshot row recovered, failed state retained

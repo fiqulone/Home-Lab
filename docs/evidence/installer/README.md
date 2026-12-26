@@ -12,4 +12,11 @@ Pengujian diulang dengan mematikan setiap VM dan menyalakannya kembali dari disk
 - [Panel saja](basic-reboot.txt): kedua layanan otomatis aktif setelah boot, hash credential TOTP tetap sama dan health merespons `ok`.
 - [Profil lengkap](full-reboot.txt): dua klien memakai network namespace terpisah di dalam guest. Sebelum izin diberikan, klien `192.168.10.3` gagal mengakses port 19090. Setelah izin diberikan, klien itu mendapat HTTP 200 dan klien `192.168.11.3` tetap diblokir. Setelah pencabutan, koneksi baru dari klien pertama kembali diblokir sementara permintaan lokal masih mendapat HTTP 200. Setelah boot kedua, endpoint setup HTTPS merespons, timer firewall aktif, aturan manual 19091 tetap ada dan aturan 19090 tidak muncul lagi.
 
-Target aturan berasal dari fixture dan layanan HTTP sementara. Pengujian belum mencakup deploy terpadu dengan image yang disetujui, pemasangan dari GitHub Release resmi, Ubuntu atau ARM64 native. Hasil hanya berlaku untuk VM uji.
+## Installer interaktif dan pengujian lintas platform
+
+- [Debian 13 AMD64](debian-wizard.txt) dan [Ubuntu 24.04 AMD64](ubuntu-full.txt): profil lengkap melalui terminal semu. Kernel Debian host uji, sistem pengguna masing-masing dari debootstrap. Tiga hash binary cocok, kunci publik cocok, port 80 tidak mendengarkan, HTTPS dan boot kedua lulus. [Ubuntu panel saja](ubuntu-panel.txt) juga lulus.
+- [Debian 13 ARM64](debian-arm64.txt): QEMU sistem penuh dengan kernel ARM64, profil panel saja. Pemilihan binary ARM64 dan boot kedua lulus. Belum diuji di perangkat fisik ARM64.
+- Uji firewall membaca nama, revisi huruf kapital, health dan port dari container Docker nyata. Referensi image diganti di memori untuk uji positif setelah referensi asli ditolak. Layanan HTTP uji terpisah dari container. Belum ada alur terpadu dengan Adminer yang disetujui.
+- [Latihan pembaruan](update-trial.txt): dua kandidat lokal berbeda ditandatangani untuk uji. Kegagalan buatan setelah perubahan data memicu pemulihan tiga binary dan satu baris dari snapshot. State gagal tetap terpisah.
+
+Disk VM sementara tidak dienkripsi. Peringatan systemd mengenai penyimpanan kunci host perlu ditangani sebelum produksi. Tidak ada instalasi rilis GitHub resmi atau pembaruan layanan produksi dalam pengujian ini.

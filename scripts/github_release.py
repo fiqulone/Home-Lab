@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from verify_release import ARCHES, PROGRAMS, verify
+from verify_release import ARCHES, PROGRAMS, authenticate, verify
 
 
 DEFAULT_REPOSITORY = "fiqulone/Home-Lab"
@@ -52,19 +52,6 @@ def download(url, target, limit):
             output.write(chunk)
         if not total:
             raise ValueError("Aset kosong")
-
-
-def authenticate(key, path):
-    signature = path.with_name(path.name + ".sig")
-    if signature.stat().st_size != 64:
-        raise ValueError("Ukuran tanda tangan tidak valid")
-    public = subprocess.check_output(["openssl", "pkey", "-pubin", "-in", key, "-pubout", "-outform", "DER"],
-                                     stderr=subprocess.DEVNULL, timeout=10)
-    if len(public) != 44 or not public.startswith(bytes.fromhex("302a300506032b6570032100")):
-        raise ValueError("Kunci publik harus Ed25519")
-    subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", key,
-                    "-rawin", "-in", path, "-sigfile", signature], check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
 
 
 def announcement(root, key, current):

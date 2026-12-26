@@ -10,13 +10,14 @@ class FirewallTest(unittest.TestCase):
         now = datetime.datetime.now(datetime.UTC)
         app = dict(Name="demo", Reviewed=True, Port=18080, LAN="192.168.1.2", Source="192.168.1.0/24",
                    Digest="sha256:" + "1" * 64, Until=(now + datetime.timedelta(hours=1)).isoformat())
-        revision = "a" * 26
+        revision = "A" * 26
         container = {"Name": "/hl-demo-" + revision,
                      "Config": {"Labels": {"homelabs.revision": revision},
                                 "Image": "docker.io/library/adminer@" + app["Digest"]},
                      "State": {"Running": True, "Health": {"Status": "healthy"}},
                      "HostConfig": {"PortBindings": {"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "18080"}]}}}
         wanted = desired([app], [container], now)
+        self.assertFalse(desired([app], [dict(container, Name="/hl-demo-" + revision.lower())], now))
         self.assertEqual(wanted, {("demo", "192.168.1.2", 18080, "192.168.1.0/24")})
         self.assertFalse(desired([app], [container], now + datetime.timedelta(hours=2)))
         container["State"]["Running"] = False

@@ -1,0 +1,23 @@
+[    2.960562] bash[327]: Guest: ubuntu 24.04 x86_64
+[    4.555996] bash[520]: Home Labs · Instalasi awal
+[    4.560872] bash[520]: Sumber [1/2]: Direktori paket: Lokasi kunci publik penerbit (PEM): SHA-256 manifest yang disetujui: Pasang dukungan aplikasi Docker dan Trivy? [y/N] Kelola port LAN melalui UFW aktif? [y/N] Login browser memerlukan proxy HTTPS. Opsi ini memakai sertifikat lokal yang sudah disiapkan.
+[   38.467724] bash[520]: Setting up trivy (0.77.0) ...
+[   39.912405] bash[520]: Setting up docker-ce (5:29.10.2-1~ubuntu.24.04~noble) ...
+[   44.142825] bash[520]: Setting up nginx (1.24.0-2ubuntu7) ...
+[   48.212891] bash[520]: Credential secret file '/var/lib/systemd/credential.secret' is not located on encrypted media, using anyway.
+[   50.604366] bash[520]: {"data":{"status":"ok"}}
+[   51.991875] bash[327]: Verified installed binaries: amd64
+[   51.994195] bash[327]: Publisher key verified
+[   52.027428] bash[1652]: Instalasi dihentikan, sudah ada: /etc/credstore.encrypted/homelabs-totp
+[   52.031680] bash[1659]: /etc/credstore.encrypted/homelabs-totp: OK
+[   52.143515] bash[1675]: {"data":{"status":"ok"}}
+[   52.184560] bash[327]: Default HTTP listener absent
+[   55.810456] bash[327]: LAN before allow: blocked
+[   61.740195] bash[1890]: Docker inspect: healthy, revision and port matched; image field simulated
+[   63.772173] bash[327]: LAN approved subnet: allowed; other subnet: blocked
+[   68.784633] bash[327]: LAN after removal: blocked; local listener verified
+[   68.786269] bash[327]: INSTALL_TEST_PASSED
+[    3.691276] bash[422]: Guest: ubuntu 24.04 x86_64
+[    3.727521] bash[437]: /etc/credstore.encrypted/homelabs-totp: OK
+[    3.912358] bash[444]: {"data":{"status":"ok"}}
+[    4.356320] bash[422]: REBOOT_TEST_PASSED

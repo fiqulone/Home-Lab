@@ -39,6 +39,8 @@ Berhenti bila verifikasi gagal. Hanya tiga binary per arsitektur yang tercakup. 
 
 ## Instalasi awal
 
+Jalankan `sudo ./install.sh` dari checkout tepercaya untuk panduan interaktif. Siapkan paket lokal atau tag GitHub, kunci publik dan hash manifest yang disetujui secara independen. Konfirmasi dengan `INSTALL` setelah meninjau rencana. Jawaban kosong untuk fitur tambahan memilih panel saja tanpa proxy. Kunci publik disimpan di `/etc/homelabs/releases/publisher.pem` untuk pemeriksaan berikutnya. Jangan gunakan kunci uji pada host produksi.
+
 `install.sh` eksperimental untuk VM baru Debian 13 atau Ubuntu 24.04 dengan systemd aktif. Buat snapshot VM dahulu. Gunakan checkout yang ditinjau dan paket, hash serta kunci publik yang berada di bawah kendali administrator, tanpa akses tulis pengguna lain. `--check` memerlukan Python 3.11+ dan OpenSSL 3.
 
 ```sh
@@ -63,6 +65,8 @@ Untuk menyiapkan berkas di direktori baru, jalankan sebagai non-root dari checko
 4. Periksa layanan dan health socket seperti di panduan systemd. Uji login, logout dan penolakan akses setelah logout. Aktifkan [deployment](../deploy/systemd/DEPLOY.md), [database](../backend/internal/modules/database/README.md), [backup](../backend/internal/modules/backup/README.md) dan [terminal](../backend/internal/modules/terminal/README.md) hanya sesudah akun, izin dan konfigurasi modul ditinjau.
 
 ## Pembaruan
+
+Untuk latihan terisolasi gunakan akun non-root khusus dan direktori baru di bawah induk privat: `python3 scripts/rehearse_update.py "$OLD" "$NEW" "$PUBLIC" "$OLD_HASH" "$NEW_HASH" "$WORK"`. Kedua paket harus bertanda tangan. Skrip membuat database baru, menjalankan panel uji di loopback 18084, memeriksa snapshot SQLite dan menjalankan panel pengganti. Bila pemeriksaan gagal, skrip berupaya memulihkan tiga binary serta snapshot dalam direktori latihan dan menyimpan state gagal. Periksa `history.jsonl`. Latihan ini tidak memakai data host, memigrasikan layanan aktif, menguji MFA, ataupun menjamin pemulihan bila listrik terputus.
 
 1. Uji paket dan migrasi pada salinan privat terlebih dahulu. Catat versi skema, unit, drop-in, binding, kepemilikan direktori, versi konfigurasi dan daftar akun. Simpan paket lama beserta manifest dan bukti verifikasinya.
 2. Tutup akses panel di proxy, jadwalkan pemeliharaan, jeda jadwal dan tunggu operasi aktif selesai. Putus sesi, hentikan socket aktivasi Home Labs dan layanan panel serta worker terkait. Jangan menghentikan Docker atau Nginx bersama secara global.
