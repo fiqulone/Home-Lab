@@ -292,4 +292,6 @@ Lingkup lokal: [profil terkelola](backend/internal/modules/database/README.md), 
 
 | 2026-12-27 | 10.04–05 | Installer dan lifecycle | Opsi HTTPS, APT, tag GitHub, UFW LAN, konfirmasi purge. Docker QEMU memverifikasi penghapusan data dan jaringan; Chromium empat lebar dan 18 tes skrip lulus. | UFW dan GitHub diuji dengan simulasi. Instalasi penuh pada VM systemd belum diuji. |
 
+| 2026-12-27 | 10.04 | [Uji installer Debian 13 AMD64](docs/evidence/installer/README.md) | Dua VM lulus. Perbaikan deteksi kandidat APT dan akses ACL kredensial systemd. Restart panel, penolakan instalasi ulang, HTTPS privat, Docker CE, Trivy dan UFW nyata. | Target aturan dari fixture. Uji host tujuan dan rilis resmi tertunda. |
+
 Tambahkan baris setelah setiap unit pekerjaan. Jangan mengubah status release sebelum bukti tersedia.

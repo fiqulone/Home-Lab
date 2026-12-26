@@ -116,7 +116,7 @@ umask 022
 packages=()
 if [[ $apps == yes ]]; then
     if ! command -v dockerd >/dev/null && ! command -v docker >/dev/null; then
-        if ! apt-cache show docker-ce >/dev/null 2>&1; then
+        if ! apt-cache policy docker-ce | grep -Eq 'Candidate: [0-9]'; then
             repository docker "https://download.docker.com/linux/$ID/gpg" 1500c1f56fa9e26b9b8f42452a553675796ade0807cdce11975eb98170b3a570 "https://download.docker.com/linux/$ID $VERSION_CODENAME stable"
         fi
         packages+=(docker-ce docker-ce-cli containerd.io)
@@ -124,7 +124,7 @@ if [[ $apps == yes ]]; then
         fail 'Docker terpasang sebagian. Periksa daemon dan CLI sebelum melanjutkan.'
     fi
     if [[ ! -x /usr/bin/trivy ]]; then
-        if ! apt-cache show trivy >/dev/null 2>&1; then
+        if ! apt-cache policy trivy | grep -Eq 'Candidate: [0-9]'; then
             repository trivy https://aquasecurity.github.io/trivy-repo/deb/public.key 067f4782e5f2a736710c5256a9695c3ccb4731727a6118da8d8f532be97ecb39 'https://aquasecurity.github.io/trivy-repo/deb generic main'
         fi
         packages+=(trivy)
@@ -177,7 +177,7 @@ fi
 systemctl daemon-reload
 systemd-analyze verify homelabs.service homelabs-worker@system.service
 systemctl start homelabs-worker@system.service homelabs.service
-runuser -u homelabs -- curl -fsS --retry 5 --retry-connrefused --max-time 5 --unix-socket /var/lib/homelabs/health.sock http://localhost/lab/bench/health
+runuser -u homelabs -- curl -fsS --retry 5 --retry-delay 1 --retry-all-errors --max-time 5 --unix-socket /var/lib/homelabs/health.sock http://localhost/lab/bench/health
 systemctl is-active --quiet homelabs-worker@system.service
 systemctl enable homelabs-worker@system.service homelabs.service
 if [[ $apps == yes ]]; then

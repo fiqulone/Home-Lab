@@ -13,6 +13,7 @@ import (
 	"syscall"
 
 	"homelabs/internal/modules/database"
+	"homelabs/internal/platform/secrets"
 )
 
 type account struct{ User, Password string }
@@ -28,16 +29,7 @@ type manager struct {
 }
 
 func credential(name string) ([]byte, error) {
-	dir := os.Getenv("CREDENTIALS_DIRECTORY")
-	if !filepath.IsAbs(dir) {
-		return nil, denied
-	}
-	path := filepath.Join(dir, name)
-	info, err := os.Lstat(path)
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() > 65536 {
-		return nil, denied
-	}
-	return os.ReadFile(path)
+	return secrets.ReadCredential(name, 65536)
 }
 
 func Execute(ctx context.Context, r database.Request) (database.Result, error) {

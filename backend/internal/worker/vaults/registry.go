@@ -8,8 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -69,16 +67,7 @@ func Read(id, target string) ([]byte, error) {
 }
 
 func configured() ([]connection, error) {
-	dir := os.Getenv("CREDENTIALS_DIRECTORY")
-	if !filepath.IsAbs(dir) {
-		return nil, denied
-	}
-	path := filepath.Join(dir, "homelabs-vaults")
-	info, err := os.Lstat(path)
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() > 65536 {
-		return nil, denied
-	}
-	raw, err := os.ReadFile(path)
+	raw, err := credential("homelabs-vaults")
 	if err != nil {
 		return nil, denied
 	}

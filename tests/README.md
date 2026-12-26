@@ -49,6 +49,18 @@ Argumen tambahan memilih subset sesuai urutan tetap. Jalankan `start` sebelum `r
 
 ### Regresi pemulihan dan rilis
 
+#### Installer Debian 13
+
+Gunakan mesin uji Linux AMD64 dengan QEMU, `debootstrap`, `mkfs.ext4`, kernel dan initrd generik yang mendukung virtio-blk/ext4. Jangan gunakan initrd berisi kunci atau konfigurasi rahasia. Jalankan sebagai root di mesin uji dengan setidaknya 10 GiB ruang sementara. `STAGE` berisi paket lengkap bertanda tangan uji dan `PUBLIC` kunci publiknya. Kunci privat tidak disalin.
+
+```sh
+debootstrap --variant=minbase --include=systemd-sysv,udev,dbus,python3,openssl,curl,ca-certificates,ufw,kmod,iproute2 trixie "$BASE" https://deb.debian.org/debian
+python3 tests/installer_vm.py "$BASE" "$STAGE" "$PUBLIC" "$INITRD"
+python3 tests/installer_vm.py "$BASE" "$STAGE" "$PUBLIC" "$INITRD" --full
+```
+
+Gunakan direktori baru untuk `BASE`. Uji pertama tanpa jaringan. Uji `--full` memberikan akses keluar NAT QEMU, tanpa penerusan port. Hanya gunakan paket tepercaya. Guest membuat sertifikat sementara dan mengaktifkan UFW, memeriksa instalasi ulang, restart, akses HTTPS, aturan uji dan pemeliharaan aturan manual. Target firewall untuk penambahan aturan disediakan oleh fixture. Jangan menjalankan `installer_guest.sh` di host.
+
 Untuk menguji SQLite melalui socket worker di QEMU, tetapkan `WORK` ke direktori sementara absolut berisi `homelabs-worker` dan `homelabs-recovery` AMD64 dari kandidat yang sama:
 
 ```sh

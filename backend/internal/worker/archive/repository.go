@@ -11,8 +11,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
-	"path/filepath"
 	"regexp"
 	"time"
 
@@ -22,6 +20,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 	"homelabs/internal/modules/backup"
+	"homelabs/internal/platform/secrets"
 )
 
 var denied = errors.New("repository unavailable")
@@ -56,16 +55,7 @@ func (d destination) reference() (backup.Reference, error) {
 }
 
 func credential(name string) ([]byte, error) {
-	dir := os.Getenv("CREDENTIALS_DIRECTORY")
-	if !filepath.IsAbs(dir) {
-		return nil, denied
-	}
-	path := filepath.Join(dir, name)
-	info, err := os.Lstat(path)
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() > 8192 {
-		return nil, denied
-	}
-	return os.ReadFile(path)
+	return secrets.ReadCredential(name, 8192)
 }
 
 func config() (destination, error) {

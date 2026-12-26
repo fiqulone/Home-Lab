@@ -1,0 +1,19 @@
+[    5.195935] bash[521]: Home Labs · Linux amd64
+[    5.379940] bash[569]: Signature Verified Successfully
+[    7.187632] bash[521]: Paket terverifikasi. Tiga binary dan konfigurasi dasar siap.
+[   31.759800] bash[630]: Setting up trivy (0.77.0) ...
+[   33.036544] bash[630]: Setting up nginx (1.26.3-3+deb13u10) ...
+[   34.007792] bash[630]: Setting up docker-ce (5:29.10.2-1~debian.13~trixie) ...
+[   40.294396] bash[1286]: curl: (7) Failed to connect to localhost port 80 after 0 ms: Could not connect to server
+[   41.300131] bash[1286]: {"data":{"status":"ok"}}
+[   43.012574] bash[521]: Panel privat: https://homelabs.home.arpa:8443/access
+[   43.080253] bash[1416]: Home Labs · Linux amd64
+[   43.084226] bash[1416]: Instalasi dihentikan, sudah ada: /etc/credstore.encrypted/homelabs-totp
+[   43.089623] bash[1423]: /etc/credstore.encrypted/homelabs-totp: OK
+[   43.344280] bash[1441]: {"data":{"status":"ok"}}
+[   43.946368] bash[1456]: Status: active
+[   43.951150] bash[1456]: 192.168.10.2 19091/tcp     ALLOW       192.168.10.0/24            # manual
+[   43.955570] bash[1456]: 192.168.10.2 19090/tcp     ALLOW       192.168.10.0/24            # homelabs:demo
+[   44.538526] bash[1558]: Status: active
+[   44.551613] bash[1558]: 192.168.10.2 19091/tcp     ALLOW       192.168.10.0/24            # manual
+[   44.773740] bash[329]: INSTALL_TEST_PASSED
