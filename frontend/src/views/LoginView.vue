@@ -13,6 +13,7 @@ const busy = ref(false)
 const message = ref('')
 const screen = ref<'checking'|'login'|'setup'|'failed'>(secure ? 'checking' : 'login')
 const open = ref(false)
+const direct = ref(false)
 const saved = ref(false)
 let checking = false
 async function checkSetup() {
@@ -23,6 +24,7 @@ async function checkSetup() {
     if (saved.value) return
     screen.value = state.required ? 'setup' : 'login'
     open.value = state.open
+    direct.value = state.direct === true
   } catch {
     if (screen.value !== 'setup') screen.value = 'failed'
   } finally {
@@ -65,7 +67,7 @@ async function submit(event: Event) {
 </script>
 
 <template>
-  <WelcomeSetup v-if="screen==='setup'" :open="open" @saved="saved=true" @done="screen='login'" @check="checkSetup" />
+  <WelcomeSetup v-if="screen==='setup'" :open="open" :direct="direct" @saved="saved=true" @done="screen='login'" @check="checkSetup" />
   <main v-else-if="screen!=='login'" class="login">
     <p v-if="screen==='checking'" role="status">Memeriksa status server…</p>
     <button v-else @click="checkSetup">Status server tidak tersedia. Coba lagi</button>

@@ -63,8 +63,8 @@ export async function refresh() {
   account.value = await request<Account>('access/me')
 }
 
-export const setupStatus = () => request<{ required: boolean; open: boolean }>('access/setup')
-export const startSetup = (username: string, localCode: string) =>
+export const setupStatus = () => request<{ required: boolean; open: boolean; direct?: boolean }>('access/setup')
+export const startSetup = (username: string, localCode?: string) =>
   request<{ seed: string }>('access/setup/start', 'POST', { username, localCode })
 export const confirmSetup = (password: string, code: string, skipTotp: boolean) =>
   request<{ codes: string[] }>('access/setup/confirm', 'POST', { password, code, skipTotp })

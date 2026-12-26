@@ -21,12 +21,23 @@ type Setup struct {
 	local, cookie        [32]byte
 	username, seed, path string
 	failures             int
+	direct               bool
 }
 
 func (s *Service) WebSetup(dir string) *Setup {
 	w := &Setup{service: s, path: filepath.Join(dir, "setup-code")}
 	if s.auth.CanSetup(context.Background(), "admin") != nil {
 		return w
+	}
+	if raw := os.Getenv("HOMELABS_DIRECT_SETUP_UNTIL"); raw != "" {
+		end, err := time.Parse(time.RFC3339, raw)
+		remaining := end.Sub(s.now())
+		if err == nil && remaining > 0 && remaining <= 15*time.Minute {
+			w.direct = true
+			w.until = end
+			time.AfterFunc(remaining, w.expire)
+			return w
+		}
 	}
 	code := rand.Text()
 	f, err := os.CreateTemp(dir, ".setup-*")
@@ -40,12 +51,16 @@ func (s *Service) WebSetup(dir string) *Setup {
 	}
 	w.local = sha256.Sum256([]byte(code))
 	w.until = s.now().Add(15 * time.Minute)
-	time.AfterFunc(15*time.Minute, func() {
-		w.mu.Lock()
-		defer w.mu.Unlock()
-		w.close()
-	})
+	time.AfterFunc(15*time.Minute, w.expire)
 	return w
+}
+
+func (w *Setup) Direct() bool { return w.direct }
+
+func (w *Setup) expire() {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.close()
 }
 
 func (w *Setup) close() {
@@ -104,7 +119,7 @@ func (w *Setup) Start(ctx context.Context, name, local string) (string, string, 
 		return "", "", err
 	}
 	digest := sha256.Sum256([]byte(local))
-	if subtle.ConstantTimeCompare(digest[:], w.local[:]) != 1 {
+	if !w.direct && subtle.ConstantTimeCompare(digest[:], w.local[:]) != 1 {
 		return "", "", w.fail()
 	}
 	if err := w.service.auth.CanSetup(ctx, name); err != nil {

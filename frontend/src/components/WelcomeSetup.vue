@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { Orbit, ArrowRight, ArrowLeft, UserRound, LockKeyhole, Eye, EyeOff, ShieldCheck, KeyRound } from '@lucide/vue'
 import { startSetup, confirmSetup } from '../api/access'
 
-defineProps<{ open: boolean }>()
+const props = defineProps<{ open: boolean; direct?: boolean }>()
 const emit = defineEmits<{ done: []; check: []; saved: [] }>()
 const step = ref(0)
 const busy = ref(false)
@@ -64,7 +64,7 @@ async function submit(skip = false) {
   busy.value = true
   try {
     if (step.value === 1) {
-      const result = await startSetup(username.value.trim(), local.value.trim())
+      const result = await startSetup(username.value.trim(), props.direct ? undefined : local.value.trim())
       seed.value = result.seed
       local.value = repeat.value = ''
       show.value = [false,false]
@@ -105,6 +105,7 @@ async function submit(skip = false) {
           <span v-for="n in 3" :key="n" :class="{ current: step === n-1, done: step >= n }" />
           <b v-if="step===1 && open">Step 2 of 3</b>
         </div>
+        <div :key="`${step}-${enrolling}-${open}`" class="stage">
         <template v-if="step===3">
           <h1 tabindex="-1">Save your recovery codes</h1>
           <p>Store these eight single-use codes offline. They will only be shown once.</p>
@@ -146,12 +147,14 @@ async function submit(skip = false) {
                 <small v-if="!i">At least 12 characters<span class="meter"><i v-for="n in [4,8,12]" :key="n" :class="{ on: length>=n }" /></span></small>
                 <small v-else-if="repeat && repeat===password" class="match"><ShieldCheck />Passwords match</small>
               </template>
+              <template v-if="!direct">
               <label for="local">Local setup code</label>
               <div class="field"><KeyRound /><input id="local" v-model="local" type="password" autocomplete="off" required placeholder="Enter your setup code" /></div>
               <details>
                 <summary>Where do I find my code?</summary>
                 <p>Open the setup-code file in your server’s private state directory. The code expires 15 minutes after startup.</p>
               </details>
+              </template>
             </template>
             <template v-else>
               <div class="shield"><ShieldCheck /></div>
@@ -171,6 +174,7 @@ async function submit(skip = false) {
             <button type="button" class="back" @click="reset(); navigate(0)"><ArrowLeft />Back to welcome</button>
           </fieldset>
         </form>
+        </div>
       </section>
     </div>
   </main>
@@ -243,6 +247,20 @@ summary { cursor:pointer; margin-top:9px; font-weight:600; padding-block:3px }
 .registration .primary { margin-top:18px; background:linear-gradient(105deg,#ffae59,#f79340); box-shadow:0 6px 16px #d5772426 }
 .registration .primary:hover { filter:brightness(1.04) }
 .registration .back { margin-top:4px }
+@media(prefers-reduced-motion:no-preference) {
+  section { animation:arrive .42s cubic-bezier(.2,.75,.25,1) }
+  .stage { animation:reveal .3s cubic-bezier(.2,.75,.25,1) }
+  .brand svg { animation:orbit-in .75s ease-out }
+  .progress span,.meter i { transition:background-color .24s,width .26s }
+  .field { transition:border-color .18s,box-shadow .18s }
+  .primary,.primary svg { transition:transform .18s ease }
+  .primary:active { transform:scale(.98) }
+  .primary:is(:hover,:focus-visible) svg { transform:translateX(4px) }
+  .match { animation:reveal .2s ease-out }
+}
+@keyframes arrive { from { opacity:0; transform:translateY(14px) scale(.985) } }
+@keyframes reveal { from { opacity:0; transform:translateY(9px) } }
+@keyframes orbit-in { from { transform:rotate(-65deg) } }
 @media(max-width:900px) {
   .registration .scene { grid-template-columns:1fr minmax(370px,1.4fr); padding-inline:4vw; gap:22px }
 }

@@ -21,7 +21,7 @@ func serveSetup(w http.ResponseWriter, r *http.Request, g *middleware.Guard, set
 	}
 	send := func(data any) { json.NewEncoder(w).Encode(map[string]any{"data": data}) }
 	if r.Method == "GET" {
-		send(map[string]bool{"required": required, "open": open})
+		send(map[string]bool{"required": required, "open": open, "direct": open && setup.Direct()})
 		return
 	}
 	if !required {
