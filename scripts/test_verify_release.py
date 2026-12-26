@@ -6,6 +6,7 @@ from pathlib import Path
 
 from verify_release import ARCHES, PROGRAMS, verify
 from stage_release import stage
+from prepare_install import prepare_install
 
 
 class ReleaseTest(unittest.TestCase):
@@ -31,6 +32,12 @@ class ReleaseTest(unittest.TestCase):
             subprocess.run(["openssl", "pkeyutl", "-sign", "-inkey", secret, "-rawin", "-in", manifest,
                             "-out", signature], check=True)
             verify(root, public, expected)
+            image = root / "image"
+            prepare_install(root, public, expected, image)
+            self.assertEqual((image / "usr/local/bin/homelabs").stat().st_mode & 0o777, 0o755)
+            self.assertIn("-access", (image / "etc/systemd/system/homelabs.service.d/access.conf").read_text())
+            with self.assertRaises(FileExistsError):
+                prepare_install(root, public, expected, image)
             target = root / "staged"
             stage(root, public, expected, target)
             self.assertEqual({p.name for p in target.iterdir()}, set(PROGRAMS))
@@ -39,6 +46,9 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(root, public, "0" * 64)
             binary.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                prepare_install(root, public, expected, root / "bad-image")
+            self.assertFalse((root / "bad-image").exists())
             with self.assertRaises(ValueError):
                 stage(root, public, expected, root / "rejected")
             self.assertFalse((root / "rejected").exists())

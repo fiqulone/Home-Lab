@@ -286,4 +286,6 @@ Lingkup lokal: [profil terkelola](backend/internal/modules/database/README.md), 
 
 | 2026-12-27 | 10.05 | Sumber GitHub | Repositori publik `fiqulone/Home-Lab` terkonfirmasi, remote lokal origin dikonfigurasi. | Latest dan release.json mengembalikan HTTP 404. |
 
+| 2026-12-27 | 10.04 | Parsial | Push awal `ba6d26a` terverifikasi di GitHub. Persiapan direktori instalasi dengan binary terverifikasi dan konfigurasi systemd. | Aktivasi layanan belum otomatis. |
+
 Tambahkan baris setelah setiap unit pekerjaan. Jangan mengubah status release sebelum bukti tersedia.
