@@ -65,27 +65,32 @@ onUnmounted(() => {
 
 <template>
   <a class="skip" href="#content" @click.prevent="content?.focus()">Lewati navigasi</a>
-  <header :class="{desktop:route.path==='/'}">
+  <header class="desktop">
     <div class="navigation" @keydown.esc="dismiss" @keydown="move">
       <button ref="toggle" aria-label="Home Labs" aria-controls="menu" :aria-expanded="opened" @click="opened = !opened">
-        <span class="hamburger"><i></i><i></i><i></i></span><span v-if="route.path!=='/'">Home Labs</span>
+        <span class="hamburger"><i></i><i></i><i></i></span><span v-if="route.meta.title" class="module-name">{{ route.meta.title }}</span>
       </button>
       <nav v-show="opened" ref="menu" id="menu" aria-label="Navigasi utama">
-        <RouterLink v-for="{path, meta} in links" :key="path" :to="path" @click="opened = false">
-          <img :src="meta.icon" alt="">{{ meta.title }}
-        </RouterLink>
+        <div class="menu-title">Home Labs <small>{{ hostname }}</small></div>
+        <template v-for="{path, meta} in links" :key="path">
+          <small v-if="path==='/' || path==='/capsules'">{{ path==='/'?'Workspace':'System' }}</small>
+          <RouterLink :to="path" @click="opened = false">
+            <img :src="meta.icon" alt="">{{ meta.title }}
+          </RouterLink>
+        </template>
+        <button class="lock" @click="signOut"><LockKeyhole/>Lock Dashboard</button>
       </nav>
     </div>
-    <Clock :desktop="route.path==='/'" />
+    <Clock desktop />
     <div class="actions">
-      <span v-if="route.path==='/'" class="host">{{ hostname }}</span>
-      <button v-if="route.path==='/'" aria-label="Muat ulang dashboard" title="Muat ulang dashboard" @click="revision++"><RefreshCw /></button>
+      <span class="host">{{ hostname }}</span>
+      <button :aria-label="route.path==='/'?'Muat ulang dashboard':'Muat ulang halaman'" title="Muat ulang" @click="revision++"><RefreshCw /></button>
       <RouterLink to="/links" aria-label="Network"><Wifi /></RouterLink>
       <button aria-label="Kunci dan keluar" title="Kunci dan keluar" @click="signOut"><LockKeyhole /></button>
     </div>
   </header>
-  <main id="content" ref="content" tabindex="-1" :aria-label="String(route.meta.title ?? 'Home')"><slot :key="revision" /></main>
-  <footer :class="{desktopDock:route.path==='/'}">
+  <main id="content" ref="content" :class="{module:route.path!=='/'}" tabindex="-1" :aria-label="String(route.meta.title ?? 'Home')"><slot :key="revision" /></main>
+  <footer class="desktopDock">
     <nav aria-label="Desktop dock">
       <RouterLink v-for="{path, meta} in dock" :key="path" :to="path" :title="meta.title">
         <img :src="meta.icon" :alt="meta.title">
@@ -97,6 +102,17 @@ onUnmounted(() => {
 <style scoped>
 #app > .desktop { padding:0 24px; height:90px }
 .desktop .navigation button { width:44px; justify-content:center }
+.module-name { position:absolute; left:80px; font-size:12px; font-weight:500; color:#647558 }
+#menu { width:min(254px,calc(100vw - 24px)); padding:10px; background:#fcfdf9; font-weight:700; font-size:12px; gap:0; max-height:calc(100dvh - 68px); z-index:10 }
+#menu .menu-title { display:flex; justify-content:space-between; align-items:center; font-size:14px; border-bottom:1px solid var(--line); padding:8px 9px 15px }
+#menu small { color:#728468; font-size:10px }
+#menu > small { padding:10px 10px 7px }
+#menu a { padding:7px 10px; min-height:37px }
+#menu a:hover { background:#eff5e6 }
+#menu img { width:21px; height:21px }
+#menu a.router-link-exact-active { color:#a74b11 }
+#menu a.router-link-exact-active::after { content:''; width:6px; height:6px; background:#ef8733; border-radius:50%; margin-left:auto }
+#app #menu .lock { width:100%; padding:10px; margin-top:8px; justify-content:flex-start; border-top:1px solid var(--line); color:#526c3d; font-size:12px }
 .desktop .hamburger { gap:5px }
 .desktop .hamburger i { width:22px; background:#4b704c; border-radius:4px }
 .desktop .hamburger i:nth-child(2) { width:16px; background:#db812e }
@@ -118,7 +134,7 @@ onUnmounted(() => {
   .desktop .navigation button { width:38px }
   .desktop time { top:20px; font-size:9px }
   .desktop :deep(time strong) { font-size:16px }
-  .host { display:none }
+  .host,.module-name { display:none }
   #app .desktop .actions :is(a,button) { width:27px; height:32px }
   .desktop .actions { border-radius:13px }
   .desktop .actions svg { width:16px }

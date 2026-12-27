@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
-import { Box, RefreshCw } from '@lucide/vue'
+import { RefreshCw } from '@lucide/vue'
+import AppLogo from '../components/AppLogo.vue'
+import { catalog, type Kit } from '../api/catalog'
 import { active, containers, current, inspect, launch, logs, pending, type Container, type Lifecycle } from '../api/deploy'
+const templates = ref<Kit[]>([])
+onMounted(async()=>{
+  try { templates.value = await catalog() } catch { templates.value = [] }
+})
 
 const items = ref<Container[]>([])
 const selected = ref<Container>()
@@ -71,7 +77,7 @@ onUnmounted(() => { version++ })
 <template>
   <div class="containers">
     <div class="heading">
-      <h1>Container</h1>
+      <h1>Containers</h1>
       <button :disabled="busy" @click="refresh()"><RefreshCw :size="16" /> Muat ulang</button>
     </div>
     <p v-if="error" role="alert">{{ error }}</p>
@@ -79,9 +85,15 @@ onUnmounted(() => { version++ })
     <p v-else-if="!items.length && !error">Belum ada container terkelola dengan izin baca.</p>
     <div class="grid">
       <div class="list">
+        <div class="columns"><strong>Name</strong><strong>Port</strong><strong>Status</strong><strong>Action</strong></div>
         <button v-for="item in items" :key="item.revision" :aria-pressed="selected?.revision===item.revision" @click="refresh(item.draft.name,'inspect')">
-          <Box :size="20"/><strong>{{ item.draft.name }}</strong><small>{{ item.draft.image }}</small><span :class="{online:item.status==='online'}">{{ item.status }}</span>
+          <strong><AppLogo :id="item.draft.template || item.draft.image.split('/').pop() || item.draft.name"/>{{ item.draft.name }}</strong><small>{{ item.draft.ports?.[0]?.host ?? '—' }}</small><span :class="{online:item.status==='online'}">{{ item.status }}</span><b>Inspect</b>
         </button>
+        <template v-if="!selected && !busy">
+          <RouterLink v-for="kit in templates.filter(k=>!items.some(i=>i.draft.template===k.id))" :key="kit.id" :to="{path:'/kits',query:{search:kit.name}}">
+            <strong><AppLogo :id="kit.id"/>{{ kit.name }}</strong><small>—</small><span>Catalog</span><b>View</b>
+          </RouterLink>
+        </template>
       </div>
       <article v-if="selected">
         <h2>{{ selected.draft.name }}</h2>
@@ -154,4 +166,21 @@ pre { white-space:pre-wrap; max-height:310px; overflow:auto; padding:14px; borde
 fieldset { border:none; padding:12px 0 0; min-width:0; border-top:1px solid var(--line) }
 .danger,[role=alert] { color:#9b341c }
 @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)} article{padding:14px}}
+#content .heading h1 { font-size:19px; margin:0 }
+.grid:not(:has(article)) { max-width:1000px }
+.list :is(.columns,button,a) { display:grid; grid-template-columns:43fr 18fr 21fr 18fr; align-items:center; gap:6px; padding:10px; border-bottom:1px solid var(--line); font-size:12px; min-height:62px }
+.list .columns { min-height:40px; background:#edf2e6; border-radius:10px 10px 0 0; color:#607258 }
+.list strong { display:flex; gap:10px; align-items:center; min-width:0 }
+.list :is(b,strong:last-child) { justify-self:end }
+.list b { background:white; padding:7px; border:1px solid var(--line); border-radius:8px }
+.list span { margin:0; color:#64765c }
+.list a:hover { background:var(--lime) }
+.grid:has(article) .list :is(small,b,.columns) { display:none }
+.grid:has(article) .list button { grid-template-columns:1fr auto }
+@media(max-width:680px) {
+  .list { --logo:22px }
+  .list :is(.columns,a,button) { padding:6px 3px; gap:4px; grid-template-columns:40fr 15fr 24fr 21fr }
+  .list :is(strong,small,b,span) { font-size:10px; gap:4px }
+  .list small { display:block }
+}
 </style>

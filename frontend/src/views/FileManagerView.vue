@@ -81,7 +81,6 @@ watch(path, () => {
 
 <template>
   <div class="shelves">
-    <h1>File Manager</h1>
     <nav aria-label="Lokasi folder">
       <button aria-label="Kembali" :disabled="!position" @click="position--"><ArrowLeft /></button>
       <button aria-label="Maju" :disabled="position === history.length - 1" @click="position++"><ArrowRight /></button>
@@ -111,6 +110,7 @@ watch(path, () => {
         </button>
       </div>
       <div class="files">
+      <h2>{{ path.at(-1) }} /</h2>
       <div class="tools">
         <input v-model="query" type="search" aria-label="Cari nama" placeholder="Cari dalam folder" />
         <select v-model="order" aria-label="Urutkan">
@@ -144,6 +144,7 @@ watch(path, () => {
         <small>{{ size(selected) }} · Diubah {{ date(selected) }}</small>
         <FileActions v-if="drive" :key="selected.name" :drive="drive" :path="path" :item="selected" @changed="load" />
       </div>
+      <div v-else class="detail empty"><strong>Details</strong><Folder/>Pilih berkas untuk melihat detail.</div>
     </section>
   </div>
 </template>
@@ -188,4 +189,21 @@ input { flex: 1 1 180px; background: white; border: 1px solid var(--line) }
   .detail { position:sticky; top:14px }
 }
 a { text-decoration: underline }
+#content .shelves { max-width:none; padding:0 10px }
+.shelves > nav { display:inline-flex; max-width:100%; margin:0 0 8px }
+.location { display:inline-flex; float:right; margin-bottom:8px }
+.browser,.shelves :deep(.drives) { clear:both }
+.files { background:white; padding:14px; min-height:55vh }
+.detail { background:transparent; border-left:1px solid var(--line); border-radius:0; margin:0 }
+.grid .entry { gap:2px }
+.grid .name { font-size:12px }
+.grid .entry > button:last-child { background:transparent; color:#64795c; padding:4px }
+@media(max-width:959px) {
+  .empty { display:none }
+  .locations { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+  .locations button { display:flex; align-items:center; gap:5px; max-width:100% }
+  .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .files { padding:8px }
+  .location { float:none; display:flex }
+}
 </style>

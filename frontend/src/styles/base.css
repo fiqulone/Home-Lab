@@ -13,6 +13,26 @@
 }
 * { box-sizing: border-box }
 body { margin: 0 }
+#app:has(> .module) { background:#f7f9f3; color:#26382a; --line:#dee7d4; --lime:#edf5dc }
+#content.module { width:100%; font-size:13px }
+#content.module > :first-child { margin:0 auto; max-width:1600px; padding:10px 32px 24px }
+#content.module h2 { font-size:15px }
+#content.module :is(button,input,select) { font-size:13px }
+#content.module .tabs { display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); flex-wrap:wrap; margin:0 0 16px }
+#content.module .tabs button { font-size:12px; font-weight:650; padding:12px; border:0; border-radius:0; background:none; border-bottom:2px solid transparent; color:#607454 }
+#content.module .tabs button[aria-pressed=true] { border-color:#86ad41; color:#385629 }
+#content.module .tabs button:hover { background:var(--lime) }
+@media(max-width:680px) {
+  #content.module > :first-child { padding:8px 14px 20px }
+  #content.module .tabs { gap:2px }
+  #content.module .tabs button { padding:10px 6px; font-size:11px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #content.module > :first-child { animation:openModule .22s ease-out }
+  .module .app-logo { transition:transform .24s cubic-bezier(.2,.8,.25,1.4) }
+  .module :is(summary,button,a):hover .app-logo { transform:translateY(-3px) scale(1.06) }
+}
+@keyframes openModule { from { opacity:0; transform:translateY(5px) } }
 html { scroll-padding-block: 12px 105px }
 :focus-visible { outline: 3px solid #356942; outline-offset: 3px; box-shadow: 0 0 0 3px white }
 #content:focus { outline: none; box-shadow: none }

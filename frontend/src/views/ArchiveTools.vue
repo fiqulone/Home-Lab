@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 import { reauth } from '../api/access'
 import { schedules, savePlan, runBackup, inspectSnapshot, reviewSnapshot, stageSnapshot, type Repository, type ArchiveJob, type Plan, type Schedule } from '../api/backup'
 
-const props = defineProps<{repositories:Repository[];jobs:ArchiveJob[];loading:boolean;historyReady:boolean}>()
+const props = defineProps<{repositories:Repository[];jobs:ArchiveJob[];loading:boolean;historyReady:boolean;schedule:boolean}>()
 const emit = defineEmits<{refresh:[]}>()
 const plans = ref<Schedule[]>([])
 const unavailable = ref(false)
@@ -144,12 +144,12 @@ function stage(id:string) {
 
 <template>
   <section class="tools">
-    <h2>Jadwal backup</h2>
+    <h2 v-if="schedule">Jadwal backup</h2>
     <p v-if="loading || loadingPlans" role="status">Memuat jadwal…</p>
     <p v-else-if="unavailable" role="alert">Jadwal tidak tersedia.</p>
     <p v-else-if="!plans.length">Belum ada jadwal yang dapat dilihat.</p>
     <fieldset :disabled="busy || loadingPlans">
-      <div v-for="repo in repositories" :key="repo.id">
+      <div v-for="repo in repositories" v-show="schedule" :key="repo.id">
         <button v-if="repo.registered" :disabled="unavailable || !repo.checkedAt" @click="edit(repo)">
           {{ plans.some(p=>p.repository===repo.id) ? 'Edit jadwal' : 'Buat jadwal' }} · {{ repo.id }}
         </button>
@@ -173,14 +173,17 @@ function stage(id:string) {
         <h3>{{ plan.source }} → {{ plan.repository }}</h3>
         <p>{{ plan.period==='daily'?'Setiap hari':'Setiap Senin' }} · {{ String(plan.hour).padStart(2,'0') }}:00 {{ plan.zone }} · {{ plan.days }} hari retensi</p>
         <p>{{ plan.paused?'Dijeda':`Berikutnya: ${date(plan.nextAt)}` }}</p>
+        <div v-if="schedule">
         <p>Backup terakhir: {{ plan.lastBackup ? date(plan.lastBackup) : 'Belum ada' }}</p>
         <p>Target RPO {{ plan.rpoHours }} jam · RTO {{ plan.rtoHours }} jam</p>
         <p v-if="plan.overdue" role="alert">Target RPO belum terpenuhi.</p>
         <p>Staging berhasil terakhir: {{ plan.lastStage ? date(plan.lastStage) : 'Belum ada' }}</p>
         <p v-if="plan.drillDue" role="alert">Uji restore bulanan diperlukan. Setelah staging, periksa data melalui aplikasi uji.</p>
+        </div>
         <label>Ketik {{ plan.repository }} untuk mengunggah backup sekarang<input v-model="target" autocomplete="off"></label>
         <button :disabled="target!==plan.repository" @click="start(plan.repository)">Backup sekarang</button>
       </div>
+      <div v-show="!schedule">
       <h2>Snapshot</h2>
       <form @submit.prevent="inspect(lookup)">
         <label>Cari snapshot lama lewat ID<input v-model.trim="lookup" pattern="[a-z2-7]{26}" required autocomplete="off"></label>
@@ -205,7 +208,7 @@ function stage(id:string) {
         <p>Operator harus memasang kunci pemulihan sementara di worker. Restore hanya membuat salinan terpisah.</p>
         <button v-if="!ticket" @click="review(selected.id)">Verifikasi snapshot</button>
       </div>
-      <form v-if="!verified" @submit.prevent="authenticate">
+      <form v-if="!verified && selected" @submit.prevent="authenticate">
         <h3>{{ ticket?'Verifikasi untuk restore':'Verifikasi ulang administrator' }}</h3>
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <label>Kode TOTP baru<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required></label>
@@ -216,13 +219,18 @@ function stage(id:string) {
         <button :disabled="!verified || approval!==selected.id" @click="stage(selected.id)">Restore ke staging</button>
         <button @click="resetReview();feedback=''">Batalkan</button>
       </div>
+      </div>
     </fieldset>
     <p role="status">{{ working?'Memproses…':feedback }}</p>
   </section>
 </template>
 
 <style scoped>
-.tools { background:var(--glass); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:16px }
+.tools { padding:12px 0; margin-bottom:16px }
+.tools .snapshot { background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:16px 0 }
+.tools form:not(.plan) { display:flex; align-items:end; gap:12px; flex-wrap:wrap }
+.tools form:not(.plan) label { flex:1 1 220px; min-width:0 }
+.tools form:not(.plan) button { margin-bottom:8px }
 fieldset { border:0; padding:0; min-width:0; margin:0 }
 .plan { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:10px; margin:18px 0 }
 .plan label { min-width:0 }

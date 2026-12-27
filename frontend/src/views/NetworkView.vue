@@ -36,16 +36,23 @@ onMounted(()=>load())
 
 <template>
   <section class="profile-page">
-    <header><h1>Network</h1><button :disabled="busy" @click="load()">Muat ulang</button></header>
     <p role="status">{{ message }}</p>
     <template v-if="status && links && preferences">
-      <p>{{ preferences.alias }} · Inventaris port {{ timestamp }} ({{ preferences.timezone }})</p>
       <div class="profile-grid">
         <article>
+          <h2>LAN connection</h2>
+          <template v-for="item in visible" :key="item.name">
+            <p>Interface <strong>{{ item.name }}</strong></p>
+            <p>IP address <strong>{{ item.addresses.join(', ') || '—' }}</strong></p>
+            <p>Status <strong>{{ item.up?'Aktif':'Nonaktif' }}</strong></p>
+          </template>
+          <p v-if="!visible?.length">Tidak ada antarmuka yang terlihat.</p>
+        </article>
+        <article>
           <h2>Akses panel</h2>
-          <p>{{ status.origin }}</p><strong>{{ status.access }}</strong>
-          <h3>Port terpublikasi Docker</h3>
-          <p>{{ status.available ? status.ports.join(', ') || 'Tidak ada port terpublikasi.' : 'Inventaris port tidak tersedia.' }}</p>
+          <p>Origin <strong>{{ status.origin }}</strong></p>
+          <p>Akses <strong>{{ status.access }}</strong></p>
+          <p>Port Docker <strong>{{ status.available ? status.ports.join(', ') || 'Tidak ada port terpublikasi.' : 'Inventaris port tidak tersedia.' }}</strong></p>
         </article>
         <form @submit.prevent="load(true)">
           <h2>Pemantauan</h2>
@@ -56,14 +63,20 @@ onMounted(()=>load())
           <p>Hanya alamat privat dan loopback ditampilkan. Pilihan ini tidak mengubah akses panel.</p>
           <button :disabled="busy || selection===links.name">Simpan pilihan</button>
         </form>
-        <article v-for="item in visible" :key="item.name">
-          <header><h2>{{ item.name }}</h2><strong>{{ item.up?'Aktif':'Nonaktif' }}</strong></header>
-          <p v-for="ip in item.addresses" :key="ip">{{ ip }}</p>
-          <p v-if="!item.addresses.length">Tidak ada alamat privat.</p>
-        </article>
       </div>
+      <p>{{ preferences.alias }} · Inventaris port {{ timestamp }} ({{ preferences.timezone }})</p>
       <p v-if="!links.active" role="alert">Antarmuka tersimpan tidak tersedia. Pilih semua antarmuka untuk kembali.</p>
     </template>
     <p>Verifikasi ulang di <RouterLink to="/shield">Security</RouterLink> sebelum menyimpan.</p>
+    <button :disabled="busy" @click="load()">Muat ulang</button>
   </section>
 </template>
+
+<style scoped>
+.profile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px }
+.profile-grid :is(article,form) { border:0; border-bottom:1px solid var(--line); padding:16px 0; background:none; border-radius:0 }
+article p { display:flex; justify-content:space-between; gap:12px; color:#64735a }
+article strong { text-align:right; color:var(--ink) }
+form { grid-column:1/-1 }
+@media(max-width:680px) { .profile-grid { grid-template-columns:minmax(0,1fr); gap:8px } }
+</style>

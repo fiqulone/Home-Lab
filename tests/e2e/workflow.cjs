@@ -120,6 +120,19 @@ async function scenario(browser,width) {
   await page.fill('[name=code]','123456')
   await page.click('fieldset > button:first-of-type')
   await page.click('.shortcuts a[href="/kits"]')
+  const logos = page.locator('.catalog summary img')
+  await logos.last().waitFor()
+  const sources = await logos.evaluateAll(nodes=>Promise.all(nodes.map(async image=>{
+    await image.decode()
+    return image.currentSrc
+  })))
+  assert.equal(sources.length,catalog.length)
+  assert.equal(new Set(sources).size,catalog.length)
+  assert.equal(await page.locator('.catalog .groups section').count(),new Set(catalog.map(item=>item.category)).size)
+  await page.locator('.catalog summary').first().click()
+  await page.getByRole('dialog',{name:catalog[0].name}).waitFor()
+  await page.keyboard.press('Escape')
+  await page.locator('.catalog dialog').waitFor({state:'hidden'})
   await page.getByLabel('Cari aplikasi').fill('adminer')
   await page.click('.catalog summary')
   await click('Edit template')
@@ -166,6 +179,11 @@ async function scenario(browser,width) {
   await click('Baca records')
   await page.waitForSelector('pre:has-text("before-recovery")')
   await go('/archive')
+  for(const name of ['Schedules','Destinations','Activity','Guard','Backups']){
+    const tab = page.getByRole('button',{name,exact:true})
+    await tab.click()
+    assert.equal(await tab.getAttribute('aria-pressed'),'true')
+  }
   await page.getByLabel('Ketik safe untuk mengunggah').fill('safe')
   await click('Backup sekarang')
   const evidence = page.getByRole('region',{name:'Bukti backup'})

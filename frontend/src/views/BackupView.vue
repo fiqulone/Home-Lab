@@ -5,6 +5,7 @@ import ArchiveTools from './ArchiveTools.vue'
 import { archiveJobs, guards, changeGuard, repositories, verifyRepository, type Repository, type Hold, type ArchiveJob } from '../api/backup'
 
 const items = ref<Repository[]>([])
+const tab = ref('Backups')
 const busy = ref(false)
 const message = ref('')
 const confirmation = ref('')
@@ -85,12 +86,19 @@ onMounted(() => load())
 
 <template>
   <section class="archive">
-    <h1>Backup Manager</h1>
     <p v-if="account?.role!=='administrator'">Hanya administrator yang dapat memeriksa tujuan backup.</p>
     <template v-else>
-      <button :disabled="busy" @click="load()">Muat ulang</button>
+      <nav class="tabs" aria-label="Backup">
+        <button v-for="name in ['Backups','Schedules','Destinations','Activity','Guard']" :key="name" :aria-pressed="tab===name" @click="tab=name">{{ name }}</button>
+        <button :disabled="busy" @click="load()">Muat ulang</button>
+      </nav>
       <p role="status">{{ busy ? 'Memeriksa repositori…' : message }}</p>
-      <section class="evidence" aria-label="Bukti backup">
+      <section v-show="tab==='Backups'" class="evidence" aria-label="Bukti backup">
+        <div class="summary">
+          <div>Recent snapshots<strong>{{ historyState==='ready' ? jobs.filter(job=>job.operation==='backup' && job.state==='success').length : '—' }}</strong></div>
+          <div>Latest backup<strong>{{ latest ? date(latest.started) : '—' }}</strong></div>
+          <div>Destinations<strong>{{ items.length || '—' }}</strong></div>
+        </div>
         <p v-if="historyState==='loading'" role="status">Memeriksa riwayat backup…</p>
         <p v-else-if="historyState==='failed'" role="alert">Riwayat backup tidak tersedia. Muat ulang untuk memeriksa.</p>
         <template v-else>
@@ -110,7 +118,7 @@ onMounted(() => load())
           <p v-else>Belum ada backup berhasil dalam 100 operasi terakhir yang dapat dilihat.</p>
         </template>
       </section>
-      <article v-for="repo in items" :key="repo.id">
+      <article v-for="repo in items" v-show="tab==='Destinations'" :key="repo.id">
         <h2>{{ repo.id }}</h2>
         <p>AWS S3 · {{ repo.registered ? 'Terdaftar' : 'Belum terdaftar' }}</p>
         <p>Retensi minimum: {{ repo.minimumDays }} hari</p>
@@ -127,8 +135,8 @@ onMounted(() => load())
           {{ repo.registered ? 'Verifikasi ulang' : 'Verifikasi dan daftarkan' }}
         </button>
       </article>
-      <ArchiveTools :repositories="items" :jobs="jobs" :loading="busy" :history-ready="historyState==='ready'" @refresh="status"/>
-      <article>
+      <ArchiveTools v-show="tab==='Schedules' || tab==='Backups'" :schedule="tab==='Schedules'" :repositories="items" :jobs="jobs" :loading="busy" :history-ready="historyState==='ready'" @refresh="status"/>
+      <article v-if="tab==='Guard'">
         <h2>Guard</h2>
         <p>Penangguhan membatasi operasi tulis baru di File Manager. Akses baca dan pemulihan tetap tersedia.</p>
         <p v-if="warning" role="status">{{ warning }}</p>
@@ -146,8 +154,9 @@ onMounted(() => load())
           <button :disabled="busy || !volume || confirmVolume!==volume">Terapkan</button>
         </form>
       </article>
-      <article v-if="jobs.length" class="history">
+      <article v-if="tab==='Activity'" class="history">
         <h2>Aktivitas backup</h2>
+        <p v-if="!jobs.length">Belum ada riwayat yang dapat ditampilkan.</p>
         <p v-for="job in jobs.slice(0,10)" :key="job.id" :role="['failed','interrupted'].includes(job.state)?'alert':'status'">
           <span>{{ date(job.started) }}</span>
           <strong>{{ job.repository }}</strong>
@@ -174,13 +183,12 @@ onMounted(() => load())
   .history p { grid-template-columns:1.5fr 1fr 1fr 1fr 2fr; align-items:center }
   .history code { grid-column:auto }
 }
-@media(min-width:960px) {
-  .archive { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; align-items:start }
-  .archive > h1, .archive > p { grid-column:1/-1 }
-  .archive > button { justify-self:start }
-  .archive > .tools { grid-column:2; grid-row:5/span 2 }
-  .archive > article { grid-column:1 }
-}
+.tabs button:last-child { margin-left:auto }
+.summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:15px; color:#617555; font-size:12px }
+.summary div { padding:8px 12px; border-left:1px solid var(--line) }
+.summary strong { display:block; font-size:clamp(13px,1.3vw,18px); color:var(--ink); margin-top:4px }
+.evidence { border-top:0; margin:0 }
+.evidence p { font-size:12px }
 article,button,input { background:var(--glass); border:1px solid var(--line); border-radius:16px; padding:12px }
 article { padding:22px; line-height:1.5; margin-bottom:16px }
 select { max-width:100%; margin-bottom:12px; padding:8px; border-radius:10px }

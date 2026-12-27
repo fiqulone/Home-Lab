@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Database, RefreshCw, Search } from '@lucide/vue'
+import { RefreshCw, Search } from '@lucide/vue'
+import AppLogo from '../components/AppLogo.vue'
 import { account } from '../api/access'
 import DatabaseTools from './DatabaseTools.vue'
 import { connections, engines, objects, probe, register, type Connection } from '../api/database'
@@ -61,17 +62,16 @@ onMounted(load)
 <template>
   <div class="vaults">
     <div class="heading">
-      <h1>Database Manager</h1>
+      <label><Search :size="18"/><input v-model="query" type="search" aria-label="Cari koneksi" placeholder="Search databases"></label>
       <button :disabled="!!busy" @click="load"><RefreshCw :size="16"/> Muat ulang</button>
     </div>
-    <p>Koneksi yang disetujui di server. Pilih Uji koneksi untuk memeriksa akses saat ini.</p>
-    <label><Search :size="18"/><input v-model="query" type="search" aria-label="Cari koneksi" placeholder="Cari nama atau engine"></label>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="busy==='*'" role="status">Memuat koneksi…</p>
     <p v-else-if="!visible.length && !error">{{ items.length ? 'Tidak ada hasil pencarian.' : 'Belum ada koneksi dengan izin baca.' }}</p>
-    <div class="cards">
-      <article v-for="item in visible" :key="item.id">
-        <div class="engine"><Database :size="22"/>{{ engines[item.engine] }}</div>
+    <div v-for="sqlite in [false,true]" :key="String(sqlite)" class="cards">
+      <h2>{{ sqlite ? 'SQLite files' : 'Database servers' }}</h2>
+      <article v-for="item in visible.filter(i=>(i.engine==='sqlite')===sqlite)" :key="item.id">
+        <div class="engine"><AppLogo :id="item.engine"/>{{ engines[item.engine] }}</div>
         <h2>{{ item.id }}</h2>
         <p>{{ item.registered ? 'Terdaftar' : 'Belum terdaftar' }}</p>
         <p role="status">{{ busy===item.id ? 'Memeriksa…' : item.online===undefined ? 'Belum diuji' : item.online ? 'Terhubung' : 'Tidak terhubung' }} {{ checked[item.id] }}</p>
@@ -108,4 +108,19 @@ article > div:not(.engine) { grid-column:1/-1; padding:16px; border-radius:16px;
 button { display:inline-flex; margin:3px; font-weight:600; background:var(--lime) }
 button:disabled { opacity:.55 }
 [role=alert] { color:#9b341c }
+.cards > h2 { border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:0 }
+.engine { color:var(--ink); --logo:36px }
+label,button { border-radius:9px; padding:8px 10px; background:transparent }
+label { width:min(350px,100%) }
+article { padding:10px 0 }
+article > h2 { font-size:12px; font-weight:500; color:#607258 }
+@media(max-width:680px) {
+  .heading { justify-content:flex-end }
+  label { margin:5px 0; max-width:none; width:100% }
+  article { grid-template-columns:1fr auto auto; gap:4px }
+  .engine { --logo:28px; gap:5px; flex-wrap:nowrap }
+  article > h2 { grid-row:2; grid-column:1; overflow-wrap:anywhere }
+  article > p { font-size:10px }
+  #content article > button { font-size:11px; padding:6px; margin:0 }
+}
 </style>

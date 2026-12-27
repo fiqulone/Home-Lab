@@ -5,7 +5,6 @@ import Drives from '../components/Drives.vue'
 
 <template>
   <div class="monitor">
-    <h1>Monitor</h1>
     <LivePulse />
     <Drives />
   </div>
@@ -19,8 +18,16 @@ import Drives from '../components/Drives.vue'
 .monitor :deep(.pulse svg) { height:clamp(45px,8vw,110px); margin-top:12px }
 .monitor :deep(.pulse strong) { font-size:clamp(23px,3.5vw,48px) }
 .monitor :deep(.pulse small) { overflow-wrap:anywhere }
-.monitor :deep(.drives > div) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px }
-.monitor :deep(.drive) { background:var(--glass); border:1px solid var(--line); border-radius:16px; padding:18px }
+.monitor :deep(.drives) { border-top:1px solid var(--line); padding:12px 0 }
+.monitor :deep(.inventory > div) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+.monitor :deep(.drive) { border:0; flex-direction:column; text-align:center; padding:12px; gap:8px }
+.monitor :deep(.drive div) { flex:auto; width:100% }
+.monitor :deep(.pulse div svg) { order:1 }
+.monitor :deep(.pulse div small) { order:2 }
+@media(max-width:680px) {
+  .monitor :deep(.inventory > div) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .monitor :deep(.drive) { padding:4px }
+}
 @media(max-width:480px) {
   .monitor :deep(.pulse div) { padding:6px }
   .monitor :deep(.pulse) { gap:2px }

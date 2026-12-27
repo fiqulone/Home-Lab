@@ -6,6 +6,7 @@ import SystemUpdate from '../components/SystemUpdate.vue'
 import { account } from '../api/access'
 
 const data = ref<Settings>()
+const address = location.host
 const busy = ref(false)
 const message = ref('')
 const zones = ['UTC','Asia/Jakarta','Asia/Makassar','Asia/Jayapura']
@@ -25,18 +26,20 @@ onMounted(()=>update())
 
 <template>
   <section class="profile-page">
-    <header><h1>Settings</h1><button :disabled="busy" @click="update()">Muat ulang</button></header>
     <p role="status">{{ message }}</p>
     <div v-if="data" class="profile-grid">
       <article>
-        <h2>Sistem</h2>
+        <h2>General</h2>
         <dl>
           <dt>Hostname sistem</dt><dd>{{ data.hostname }}</dd>
+          <dt>Server address</dt><dd>{{ address }}</dd>
+          <dt>Appearance</dt><dd>Citrus Luxe · Light</dd>
           <dt>Versi Home Labs</dt><dd>{{ data.version }}</dd>
           <dt>Debug</dt><dd>{{ data.debug?'Aktif':'Nonaktif' }}</dd>
           <dt>Dev Lab</dt><dd>{{ data.devLab?'Aktif':'Nonaktif' }}</dd>
         </dl>
-        <RouterLink to="/links">Lihat jaringan</RouterLink>
+        <h2>Optional tools</h2>
+        <div class="options"><RouterLink to="/links">Lihat jaringan</RouterLink><button :disabled="busy" @click="update()">Muat ulang</button></div>
       </article>
       <form @submit.prevent="update(true)">
         <h2>Preferensi panel</h2>
@@ -47,6 +50,7 @@ onMounted(()=>update())
         <button :disabled="busy">Simpan preferensi</button>
       </form>
     </div>
+    <button v-if="!data" :disabled="busy" @click="update()">Muat ulang</button>
     <p>Perubahan memerlukan verifikasi ulang di <RouterLink to="/shield">Security</RouterLink> dalam lima menit terakhir.</p>
     <SystemUpdate v-if="account?.role==='administrator'" inline />
   </section>
@@ -60,8 +64,10 @@ onMounted(()=>update())
 .profile-grid dd { text-align:right }
 .profile-grid label { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line) }
 .profile-grid small,.profile-grid article a { display:block; margin-top:12px }
-@media(min-width:800px) {
-  .profile-grid { grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:48px }
-  .profile-grid article { padding-right:24px; border-right:1px solid var(--line) }
-}
+.profile-grid { display:block }
+.profile-grid :is(dt,dd) { border:0; padding:6px 0 }
+.profile-grid dl,.options { padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:18px }
+.options { display:flex; align-items:center; justify-content:space-between }
+.profile-grid .options :is(a,button) { margin:0 }
+.profile-page :deep(.updates) { background:transparent; border:0; border-radius:0; padding:18px 0; border-top:1px solid var(--line) }
 </style>

@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { available, installed, launch, pending, current, expanded, refreshInstalled, type Installed } from '../api/deploy'
 import type { Draft } from '../api/catalog'
+import AppLogo from './AppLogo.vue'
 const edit = ref<Draft>()
 const version = ref('')
 const rollback = ref(false)
@@ -32,6 +33,7 @@ async function run(item:Installed,action:'start'|'restart'|'stop'|'redeploy'|'ro
     <p v-else-if="!installed.length">Belum ada aplikasi dengan izin baca.</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <article v-for="item in installed" :key="item.revision">
+      <AppLogo :id="item.draft.template || item.draft.name"/>
       <strong>{{ item.draft.name }} · {{ item.status }}</strong>
       <p>{{ item.draft.image }} · 127.0.0.1:{{ item.draft.ports[0]?.host }}</p>
       <a v-if="available && item.status==='online' && item.url" :href="item.url" target="_blank" rel="noopener noreferrer">Visit</a>

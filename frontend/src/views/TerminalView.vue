@@ -175,11 +175,6 @@ onUnmounted(()=>{
 
 <template>
   <section class="terminal">
-    <header>
-      <h1>Terminal</h1>
-      <button :disabled="loading" @click="load"><RefreshCw :size="16"/> Muat ulang</button>
-    </header>
-    <p>Pantau log tersaring atau buka diagnostik PTY untuk memeriksa UID, direktori dan terminal container.</p>
     <p v-if="error" role="alert">{{ error }} <RouterLink to="/shield">Security</RouterLink></p>
     <p v-else-if="loading" role="status">Memuat target terminal…</p>
     <p v-else-if="!items.length">Belum ada container dengan izin baca dan akses terminal.</p>
@@ -191,12 +186,14 @@ onUnmounted(()=>{
             <option v-for="item in items" :key="item.name" :value="item.name" :disabled="!item.running">{{ item.name }}{{ item.running?'':' · berhenti' }}</option>
           </select>
         </label>
-        <button :disabled="!output.length" @click="copy"><Copy :size="16"/> Salin</button>
-        <button :disabled="!output.length" @click="output=[];notice=''"><Eraser :size="16"/> Bersihkan</button>
-        <button v-if="connected || connecting" @click="disconnect"><Unplug :size="16"/> Putuskan</button>
-        <button v-else :disabled="!selected" @click="connect"><PlugZap :size="16"/> Pantau</button>
+        <button :disabled="loading" @click="load" aria-label="Muat ulang"><RefreshCw :size="16"/></button>
+        <button :disabled="!output.length" aria-label="Salin" title="Salin" @click="copy"><Copy :size="16"/></button>
+        <button :disabled="!output.length" aria-label="Bersihkan" title="Bersihkan" @click="output=[];notice=''"><Eraser :size="16"/></button>
+        <button v-if="connected || connecting" aria-label="Putuskan" @click="disconnect"><Unplug :size="16"/><span>Putuskan</span></button>
+        <button v-else :disabled="!selected" aria-label="Pantau" @click="connect"><PlugZap :size="16"/><span>Pantau</span></button>
         <button v-if="!connected && !connecting" :disabled="!selected" @click="startDiagnostics">Diagnostik PTY</button>
       </div>
+      <div class="directory"><FolderOpen/> Working directory <code>{{ selected?.path || '—' }}</code></div>
       <div class="screen">
         <div role="status"><span :class="{online:connected}"></span>{{ connecting?'Menghubungkan…':connected?(socket?'Diagnostik · maksimum 2 menit':'Memantau log · 8 detik'):'Terputus' }}</div>
         <div v-if="connected && socket" class="bar">
@@ -231,5 +228,19 @@ button:disabled { cursor:default; opacity:.5 }
 pre { height:clamp(210px,38vh,450px); overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; margin-bottom:0 }
 footer a { color:inherit; font-weight:600 }
 [role=alert] { color:#983414 }
-@media(max-width:650px){label{flex-basis:100%}button{font-size:13px;padding:8px}.bar{padding:10px}}
+.pane { border-radius:14px }
+.directory { display:flex; align-items:center; gap:10px; padding:12px 16px; background:#f2f6eb; border-block:1px solid var(--line); color:#52634b }
+.bar label select { background:#f0f5e9; font-weight:650 }
+.screen { background:#13281f; padding:0 }
+.screen > [role=status],footer { background:#20382a; color:#c6dbb8; padding:10px 16px; font-size:12px }
+.screen pre { height:clamp(245px,calc(100dvh - 440px),760px); padding:16px; margin:0 }
+.screen label { padding:12px; color:#b9de84 }
+@media(max-width:650px){
+  .bar { padding:8px; gap:4px }
+  .bar label { flex:1 1 126px; gap:3px }
+  .bar button { padding:7px }
+  .bar button span { display:none }
+  .bar select { padding:7px 2px }
+  .screen pre { height:clamp(230px,calc(100dvh - 398px),520px) }
+}
 </style>

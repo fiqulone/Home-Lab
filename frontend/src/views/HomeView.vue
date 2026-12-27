@@ -3,6 +3,7 @@ import { modules } from '../router'
 import { computed } from 'vue'
 import { available, installed } from '../api/deploy'
 import LivePulse from '../components/LivePulse.vue'
+import AppLogo from '../components/AppLogo.vue'
 import { inventory, online } from '../api/inventory'
 import { ArrowUpRight } from '@lucide/vue'
 
@@ -29,7 +30,8 @@ const onlineItems = computed(() => {
       <p v-if="status" role="status">{{ status }} <button @click="refresh">Muat ulang</button></p>
       <p v-else-if="!onlineItems.length">Belum ada aplikasi online yang dapat diakses.</p>
       <a v-for="kit in onlineItems" :key="kit.id" :href="kit.url" target="_blank" rel="noopener noreferrer">
-        {{ kit.name }} <ArrowUpRight />
+        <AppLogo :id="installed.find(i=>i.draft.name===kit.id)?.draft.template || kit.id"/>
+        <strong>{{ kit.name }}</strong><ArrowUpRight />
       </a>
     </section>
   </div>
@@ -48,7 +50,8 @@ const onlineItems = computed(() => {
 .online p { font-size:12px }
 .online p { color: #54634d }
 .online a, .online button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--lime); margin: 0 8px 8px 0; overflow-wrap: anywhere; max-width: 100% }
-.online a { margin-top:14px }
+.online a { --logo:56px; margin-top:14px; background:transparent; flex-direction:column; position:relative; min-width:120px; color:var(--ink) }
+.online a svg { position:absolute; right:4px; top:6px; color:#688840 }
 @media(min-width:681px) and (max-width:950px) {
   .shortcuts img { width:51px; height:51px }
 }

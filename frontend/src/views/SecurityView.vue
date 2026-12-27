@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
+import { UserRound, Clock, LockKeyhole, KeyRound, ShieldCheck } from '@lucide/vue'
 import { account, journal, passes, revoke, reauth, enrollTotp, activateTotp, RateLimitError, type Journal, type Pass } from '../api/access'
 
 const activity = ref<Journal>()
+const tab = ref('Account')
 const sessions = ref<Pass[]>([])
 const busy = ref(false)
 const message = ref('')
@@ -67,7 +69,7 @@ async function enroll(event: Event) {
     busy.value = false
   }
 }
-const date = (value: string) => new Date(value).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB'
+const date = (value: string) => Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB' : '—'
 
 async function update(action?: () => Promise<unknown>) {
   if (busy.value) return
@@ -118,7 +120,10 @@ onUnmounted(() => {
 
 <template>
   <div class="security">
-    <div class="row"><h1>Security</h1><button :disabled="busy" @click="update()">Muat ulang</button></div>
+    <div class="row tabs">
+      <button v-for="name in ['Account','Sessions','Activity']" :key="name" :aria-pressed="tab===name" @click="tab=name">{{ name }}</button>
+      <button :disabled="busy" @click="update()">Muat ulang</button>
+    </div>
     <section class="account-status" role="status">
       <strong>Keamanan akun · {{ status[0] }}</strong>
       <p>{{ status[1] }}</p>
@@ -133,11 +138,16 @@ onUnmounted(() => {
       <button @click="recovery=[]">Sudah disimpan</button>
     </section>
     <div v-if="activity && account" class="grid">
-      <section>
-        <h2>Akun</h2>
-        <div class="row"><strong>{{ account.username }}</strong>{{ account.role }}</div>
-        <h2>Autentikator TOTP</h2>
-        <p>{{ activity.totp ? 'Terdaftar' : 'Belum terdaftar' }} · {{ activity.recoveryCount }} kode cadangan</p>
+      <section v-if="tab==='Account'">
+        <h2>Account</h2>
+        <div class="row"><UserRound/><strong>{{ account.username }}</strong>{{ account.role }}</div>
+        <div class="row"><Clock/><strong>Session timeout</strong>{{ date(account.idleAt) }}</div>
+        <div class="row"><LockKeyhole/><strong>Session expires</strong>{{ date(account.expiresAt) }}</div>
+      </section>
+      <section v-show="tab==='Account'">
+        <h2>Two-step verification</h2>
+        <div class="row"><KeyRound/><strong>Autentikator TOTP</strong>{{ activity.totp ? 'Terdaftar' : 'Belum terdaftar' }}</div>
+        <div class="row"><ShieldCheck/><strong>Recovery codes</strong>{{ activity.recoveryCount }} kode cadangan</div>
         <form v-if="!activity.totp" @submit.prevent="enroll">
           <template v-if="!seed">
             <p>Login lokal hanya dilindungi password. Aktifkan TOTP untuk perlindungan tambahan dan verifikasi ulang tindakan sensitif.</p>
@@ -159,7 +169,7 @@ onUnmounted(() => {
           <button :disabled="busy">Verifikasi ulang</button>
         </form>
       </section>
-      <section>
+      <section v-if="tab==='Sessions'" class="events">
         <h2>Sesi aktif · {{ sessions.length }}</h2>
         <div v-for="item in sessions" :key="item.id" class="row">
           <div><strong>{{ item.current ? 'Perangkat ini' : 'Sesi lain' }}</strong><p>{{ date(item.createdAt) }}</p><small>Batas idle: {{ date(item.idleAt) }}</small></div>
@@ -167,8 +177,9 @@ onUnmounted(() => {
         </div>
         <button v-if="sessions.length > 1" :disabled="busy" @click="update(() => revoke())">Cabut semua sesi lain</button>
       </section>
-      <section class="events">
+      <section v-if="tab==='Activity'" class="events">
         <h2>Aktivitas terbaru</h2>
+        <p v-if="!activity.events.length">Belum ada aktivitas.</p>
         <div v-for="(item,i) in activity.events" :key="i" class="row">
           <strong>{{ item.action }}</strong><small>{{ date(item.at) }}</small>{{ item.outcome === 'success' ? 'Berhasil' : 'Ditolak' }}
         </div>
@@ -194,4 +205,17 @@ button { background: var(--lime); font-weight: 700 }
 button:hover { background: #ffdfbe }
 input { border: 1px solid var(--line) }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; min-width: 0 }
+.security section { background:transparent; padding:0; border:0; box-shadow:none; border-radius:0; min-width:0 }
+.tabs { padding:0; justify-content:flex-start }
+.tabs button:last-child { margin-left:auto }
+.account-status { font-size:12px; color:#596d4c }
+.account-status p,.account-status small { display:inline; margin-left:8px }
+.row svg { color:#66883d; width:23px; flex:none }
+.row strong { margin-right:auto }
+.grid .row { border-bottom:1px solid var(--line); border-top:0; min-height:62px }
+.grid h2 { margin:0; padding:10px 0; border-bottom:1px solid var(--line) }
+.grid form { display:flex; flex-wrap:wrap; align-items:center; padding-top:12px }
+.grid input { flex:1 1 150px; max-width:100%; padding:9px }
+.grid button { border:1px solid #ffc383; padding:9px; background:#fff0dc; color:#994509 }
+.grid form p { width:100%; margin:0 }
 </style>
